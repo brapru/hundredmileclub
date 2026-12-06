@@ -1,0 +1,467 @@
+/* Styles and animations for November's Turkey Trot (scene.js) */
+
+.trot {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid rgba(178, 96, 26, 0.55);
+  box-shadow: var(--card-shadow);
+  background: #ffffff;
+  margin-bottom: 26px;
+}
+
+.t-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px 12px;
+}
+
+.t-head h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--rust);
+  white-space: nowrap;
+}
+
+.t-head span {
+  color: var(--card-muted);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* ---------- The park beside the road ---------- */
+.t-course {
+  position: relative;
+  height: clamp(150px, 19vw, 200px);
+  overflow: hidden;
+}
+
+.t-park {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.t-tree {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: t-sway 4.4s ease-in-out infinite alternate;
+}
+
+@keyframes t-sway {
+  from {
+    transform: rotate(-1.4deg);
+  }
+
+  to {
+    transform: rotate(1.4deg);
+  }
+}
+
+.t-pennant {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: t-flap 1s ease-in-out infinite alternate;
+}
+
+@keyframes t-flap {
+  from {
+    transform: rotate(-9deg);
+  }
+
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+.t-fan-cheer {
+  animation: t-cheer 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes t-cheer {
+  to {
+    transform: translateY(-3px);
+  }
+}
+
+/* leaves coming down off the trees */
+.t-leaf {
+  position: absolute;
+  top: -12px;
+  width: 9px;
+  height: 7px;
+  border-radius: 80% 10% 80% 10%;
+  animation: t-fall 9s linear infinite;
+}
+
+@keyframes t-fall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translate(26px, 100px) rotate(200deg);
+  }
+
+  100% {
+    transform: translate(-10px, 215px) rotate(420deg);
+    opacity: 0.9;
+  }
+}
+
+.t-arch {
+  position: absolute;
+  bottom: -3px;
+  height: 46%;
+}
+
+.t-arch.start {
+  left: 1%;
+}
+
+.t-arch.finish {
+  right: 1%;
+}
+
+/* ---------- The road ---------- */
+.t-road {
+  --turkey: 62px;
+  --row: 74px;
+  --finish: 46px;   /* distance of the finish line from the right edge */
+
+  position: relative;
+  padding: 24px 0 4px;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.07) 0 1.4px, transparent 2.2px) 0 0 / 26px 22px,
+    #5d6269;
+  border-top: 5px solid #f6f1e1;
+}
+
+/* mile markers along the kerb */
+.t-mile {
+  position: absolute;
+  top: 3px;
+  left: calc(12px + var(--turkey) + (100% - var(--finish) - var(--turkey) - 14px) * var(--at) / 100);
+  transform: translateX(-50%);
+  padding: 0 7px;
+  border-radius: 4px;
+  background: #f6f1e1;
+  color: #5a3a1c;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* the checkered finish line */
+.t-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: var(--finish);
+  width: 12px;
+  background: conic-gradient(#1c1c1c 25%, #ffffff 0 50%, #1c1c1c 0 75%, #ffffff 0) 0 0 / 12px 12px;
+}
+
+.t-row {
+  position: relative;
+  height: var(--row);
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.32);
+}
+
+.t-row:last-child {
+  border-bottom: 0;
+}
+
+.t-runner {
+  position: absolute;
+  bottom: 3px;
+  /* at 100% the beak is on the finish line */
+  left: calc(12px + (100% - var(--finish) - var(--turkey) - 14px) * var(--pct, 0) / 100);
+  width: var(--turkey);
+  transition: left 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.t-turkey {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.t-bib {
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: 5.8px;
+  fill: #5a3a1c;
+}
+
+.t-label {
+  position: absolute;
+  left: calc(100% + 2px);
+  bottom: 16px;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.t-label b {
+  font-weight: 800;
+}
+
+.t-label i {
+  font-style: normal;
+  font-weight: 800;
+  color: #ffd27a;
+}
+
+.t-row.flip .t-label {
+  left: auto;
+  right: calc(100% + 2px);
+}
+
+/* ---------- The trot ---------- */
+.t-thigh,
+.t-shin {
+  transform-origin: 0 0;
+  animation-duration: var(--pace, 0.42s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-delay: var(--offset, 0s);
+}
+
+.t-thigh {
+  animation-name: t-thigh;
+}
+
+.t-shin {
+  animation-name: t-shin;
+}
+
+.t-thigh.far,
+.t-shin.far {
+  animation-delay: calc(var(--offset, 0s) - var(--pace, 0.42s) / 2);
+}
+
+@keyframes t-thigh {
+
+  0%,
+  100% {
+    transform: rotate(-52deg);
+  }
+
+  50% {
+    transform: rotate(44deg);
+  }
+}
+
+@keyframes t-shin {
+
+  0%,
+  100% {
+    transform: rotate(18deg);
+  }
+
+  45% {
+    transform: rotate(10deg);
+  }
+
+  74% {
+    transform: rotate(96deg);
+  }
+}
+
+.t-bounce {
+  animation: t-bounce calc(var(--pace, 0.42s) / 2) ease-in-out infinite alternate;
+  animation-delay: var(--offset, 0s);
+}
+
+@keyframes t-bounce {
+  to {
+    transform: translateY(-1.8px);
+  }
+}
+
+/* the head pecks forward and back with every stride */
+.t-neck {
+  transform-origin: 0 0;
+  animation: t-peck var(--pace, 0.42s) ease-in-out infinite alternate;
+  animation-delay: var(--offset, 0s);
+}
+
+@keyframes t-peck {
+  from {
+    transform: rotate(-9deg);
+  }
+
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+.t-wattle {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: t-wobble calc(var(--pace, 0.42s) / 2) ease-in-out infinite alternate;
+}
+
+@keyframes t-wobble {
+  from {
+    transform: rotate(-22deg);
+  }
+
+  to {
+    transform: rotate(22deg);
+  }
+}
+
+.t-fan {
+  animation: t-fan 1.4s ease-in-out infinite alternate;
+  animation-delay: var(--offset, 0s);
+}
+
+@keyframes t-fan {
+  from {
+    transform: rotate(-5deg);
+  }
+
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+.t-wing {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: t-wing var(--pace, 0.42s) ease-in-out infinite alternate;
+}
+
+@keyframes t-wing {
+  from {
+    transform: rotate(-22deg);
+  }
+
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+.t-dust circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: t-dust var(--pace, 0.42s) ease-out infinite;
+  animation-delay: var(--offset, 0s);
+}
+
+.t-dust circle:nth-child(2) {
+  animation-delay: calc(var(--offset, 0s) - var(--pace, 0.42s) / 2);
+}
+
+@keyframes t-dust {
+  0% {
+    opacity: 0.7;
+    transform: translate(0, 0) scale(0.4);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-13px, -5px) scale(1.5);
+  }
+}
+
+/* Waiting at the start: standing, tail swaying, the odd gobble. */
+.t-row.idle .t-thigh,
+.t-row.idle .t-shin,
+.t-row.idle .t-bounce,
+.t-row.idle .t-wing {
+  animation: none;
+}
+
+.t-row.idle .t-dust {
+  display: none;
+}
+
+.t-row.idle .t-neck {
+  animation-duration: 1.6s;
+}
+
+.t-row.idle .t-wattle {
+  animation-duration: 0.8s;
+}
+
+/* Finished: a victory strut on the spot, wings flapping. */
+.t-row.done .t-thigh,
+.t-row.done .t-shin {
+  animation: none;
+}
+
+.t-row.done .t-dust {
+  display: none;
+}
+
+.t-row.done .t-bounce {
+  animation: t-hop 0.36s ease-out infinite alternate;
+}
+
+@keyframes t-hop {
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+.t-row.done .t-wing {
+  animation-duration: 0.18s;
+}
+
+.t-row.done .t-label i::after {
+  content: " ★";
+}
+
+@media (max-width: 720px) {
+  .t-head {
+    padding: 12px 14px 10px;
+  }
+
+  .t-head h2 {
+    font-size: 1.35rem;
+  }
+
+  .t-road {
+    --turkey: 52px;
+    --row: 64px;
+    --finish: 26px;
+    padding-top: 22px;
+  }
+
+  .t-mile {
+    font-size: 0.64rem;
+    padding: 0 5px;
+  }
+
+  .t-label {
+    font-size: 0.84rem;
+    bottom: 13px;
+  }
+
+  .t-arch {
+    height: 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .trot * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,90 @@
+/* Turkey Trot theme (November): warm autumn page, white cards, rust headings
+   and burnt-orange buttons. The race has its own styles in scene.css. */
+
+:root {
+  --rust: #a8481a;
+  --bark: #5a3a1c;
+  --moss: #4f7a3a;
+
+  --page-bg: linear-gradient(180deg, #fff1d6 0%, #fde6c4 50%, #f9d9ae 100%);
+  --text: var(--bark);
+  --font-body: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
+  --font-heading: "Lilita One", "Avenir Next", "Segoe UI", sans-serif;
+  --title: var(--rust);
+  --kicker: var(--moss);
+
+  --card-bg: #ffffff;
+  --card-text: var(--bark);
+  --card-muted: #8a7460;
+  --card-heading: var(--rust);
+  --card-border: rgba(178, 96, 26, 0.4);
+  --card-shadow: 0 12px 28px rgba(120, 70, 20, 0.18);
+
+  --accent: #d2601a;
+  --accent-2: #ec8a3a;
+  --accent-shadow: rgba(210, 96, 26, 0.4);
+  --secondary: #4f7a3a;
+  --secondary-2: #6f9c55;
+  --secondary-shadow: rgba(60, 100, 40, 0.38);
+
+  --cell-bg: #ffffff;
+  --cell-border: rgba(178, 96, 26, 0.35);
+  --cell-label: #8a7460;
+  --cell-value: var(--rust);
+  --cell-shadow: 0 8px 22px rgba(120, 70, 20, 0.12);
+
+  --track: #f3e7d2;
+  --ring-1: #d2601a;
+  --ring-2: #e9a23b;
+  --miles: var(--rust);
+  --input-border: #ead9bd;
+  --focus: #4f7a3a;
+}
+
+/* falling leaves */
+.flake {
+  opacity: 0.8;
+}
+
+.flake svg {
+  width: 1em;
+  height: 1em;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 8.6vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.04;
+  text-shadow: 0 3px 0 rgba(233, 162, 59, 0.55);
+}
+
+.hero .kicker {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+}
+
+.hero .date {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.section-title,
+.card .name,
+.cell strong,
+.grid.wide .card h2 {
+  font-weight: 400;
+}
+
+.cell strong {
+  font-size: 1.6rem;
+}
+
+.card .name {
+  font-size: 1.45rem;
+}
+
+.card .status strong {
+  color: #d2601a;
+}
