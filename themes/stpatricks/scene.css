@@ -1,0 +1,312 @@
+/* Styles and animations for March's rainbow (scene.js) */
+
+.rainbow-run {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid rgba(242, 193, 78, 0.65);
+  box-shadow: var(--card-shadow);
+  background: #fbfdf4;
+  margin-bottom: 26px;
+}
+
+.p-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px 12px;
+}
+
+.p-head h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--clover);
+}
+
+.p-head span {
+  color: var(--card-muted);
+  font-size: 0.95rem;
+}
+
+.p-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Rainbow ---------- */
+.p-band {
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* the gold coin riding the leading end of each band */
+.p-tip {
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.p-tip circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: p-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes p-pulse {
+
+  0%,
+  100% {
+    transform: scale(0.9);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* ---------- Sky ---------- */
+.p-rays {
+  animation: p-spin 40s linear infinite;
+}
+
+@keyframes p-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.p-cloud {
+  animation: p-drift 80s linear infinite;
+  animation-delay: -30s;
+}
+
+.p-cloud.far {
+  animation-duration: 120s;
+  animation-delay: -80s;
+}
+
+@keyframes p-drift {
+  from {
+    transform: translateX(-80px);
+  }
+
+  to {
+    transform: translateX(880px);
+  }
+}
+
+.p-mist {
+  animation: p-mist 6s ease-in-out infinite alternate;
+}
+
+@keyframes p-mist {
+  from {
+    transform: translateX(-5px);
+  }
+
+  to {
+    transform: translateX(6px);
+  }
+}
+
+/* ---------- Hills ---------- */
+.p-graze {
+  transform-origin: 0 0;
+  animation: p-graze 4s ease-in-out infinite;
+}
+
+@keyframes p-graze {
+
+  0%,
+  55%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  65%,
+  90% {
+    transform: rotate(-38deg);
+  }
+
+  72%,
+  82% {
+    transform: rotate(-32deg);
+  }
+}
+
+.p-sway {
+  transform-origin: 0 0;
+  animation: p-sway 3s ease-in-out infinite alternate;
+}
+
+@keyframes p-sway {
+  from {
+    transform: rotate(-7deg);
+  }
+
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+.p-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: p-twinkle 2.2s ease-in-out infinite;
+}
+
+@keyframes p-twinkle {
+
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* ---------- Leprechaun's jig ---------- */
+.p-hop {
+  animation: p-hop 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes p-hop {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+.p-tilt {
+  transform-origin: 0 -20px;
+  animation: p-tilt 1.6s ease-in-out infinite;
+}
+
+@keyframes p-tilt {
+
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.p-leg {
+  transform-origin: 0 0;
+  animation: 1.6s ease-in-out infinite;
+}
+
+.p-leg.l {
+  animation-name: p-kick-l;
+}
+
+.p-leg.r {
+  animation-name: p-kick-r;
+}
+
+@keyframes p-kick-l {
+
+  0%,
+  50%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(42deg);
+  }
+}
+
+@keyframes p-kick-r {
+
+  0%,
+  50%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  75% {
+    transform: rotate(-42deg);
+  }
+}
+
+/* ---------- Legend ---------- */
+.p-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px 16px;
+}
+
+.p-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 8px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #dfe9d3;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.p-chip i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.p-chip b {
+  color: var(--clover);
+}
+
+.p-chip.done {
+  border-color: var(--gold);
+  background: #fff8dc;
+}
+
+@media (max-width: 720px) {
+  .p-head {
+    padding: 12px 14px 10px;
+  }
+
+  .p-head h2 {
+    font-size: 1.3rem;
+    white-space: nowrap;
+  }
+
+  .p-head span {
+    white-space: nowrap;
+    font-size: 0.88rem;
+  }
+
+  .p-legend {
+    gap: 6px;
+    padding: 12px 10px 14px;
+  }
+
+  .p-chip {
+    font-size: 0.88rem;
+    padding: 4px 10px 4px 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .rainbow-run * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

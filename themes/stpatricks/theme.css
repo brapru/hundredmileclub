@@ -1,0 +1,111 @@
+/* St. Patrick's theme (March): deep green background, cream cards, gold accents.
+   The rainbow has its own styles in scene.css. */
+
+:root {
+  --clover: #1c7a3c;
+  --gold: #f2c14e;
+  --ink: #17301f;
+
+  --page-bg:
+    radial-gradient(1000px 520px at 80% -10%, rgba(242, 193, 78, 0.16), transparent 60%),
+    linear-gradient(180deg, #06200f 0%, #0e4424 45%, #17683a 100%);
+  --text: #f3fbef;
+  --font-body: "Karla", "Avenir Next", "Segoe UI", sans-serif;
+  --font-heading: "Irish Grover", "Trebuchet MS", cursive;
+  --title: #ffffff;
+  --kicker: var(--gold);
+
+  --card-bg: linear-gradient(180deg, #ffffff, #f4f9ea);
+  --card-text: var(--ink);
+  --card-muted: #63785f;
+  --card-heading: var(--clover);
+  --card-border: rgba(242, 193, 78, 0.55);
+  --card-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+
+  --accent: #1c7a3c;
+  --accent-2: #36a85a;
+  --accent-shadow: rgba(10, 60, 30, 0.5);
+  --secondary: #a9781a;
+  --secondary-2: #d9a534;
+  --secondary-shadow: rgba(80, 50, 0, 0.4);
+
+  --cell-bg: rgba(255, 255, 255, 0.07);
+  --cell-border: rgba(242, 193, 78, 0.35);
+  --cell-label: #cfe6c8;
+  --cell-value: var(--gold);
+  --cell-shadow: none;
+
+  --track: #e1eed6;
+  --ring-1: #1c7a3c;
+  --ring-2: #8fd16a;
+  --miles: var(--clover);
+  --input-border: #d5e3c8;
+  --focus: #1c7a3c;
+}
+
+/* falling shamrocks */
+.flake {
+  color: #6fd08c;
+  opacity: 0.55;
+}
+
+.flake svg {
+  width: 1.3em;
+  height: 1.3em;
+  fill: currentColor;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 7vw, 4.2rem);
+  font-weight: 400;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.25), 0 0 26px rgba(242, 193, 78, 0.3);
+}
+
+.hero .kicker {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+}
+
+.hero .date {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.section-title,
+.card .name,
+.cell strong,
+.grid.wide .card h2 {
+  font-weight: 400;
+}
+
+.cell {
+  backdrop-filter: blur(2px);
+}
+
+/* summary icons: .g = gold, .l = light green, .w = white */
+.ico .g {
+  fill: var(--gold);
+}
+
+.ico .l {
+  fill: #8fd16a;
+  color: #8fd16a;
+}
+
+.ico .w {
+  fill: #fff;
+}
+
+.ico .k {
+  fill: #10321c;
+}
+
+.card .name {
+  font-size: 1.5rem;
+}
+
+.card .status strong {
+  color: var(--clover);
+}
