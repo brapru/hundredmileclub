@@ -1,0 +1,461 @@
+/* Styles and animations for May's Kentucky Derby race (scene.js) */
+
+.derby {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  box-shadow: var(--card-shadow);
+  background: #ffffff;
+  margin-bottom: 26px;
+}
+
+.d-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px 12px;
+}
+
+.d-head h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--rose);
+  white-space: nowrap;
+}
+
+.d-head span {
+  color: var(--card-muted);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* ---------- Grandstand ---------- */
+.d-stand {
+  display: block;
+  width: 100%;
+  height: clamp(140px, 21vw, 210px);
+}
+
+.d-cloud {
+  animation: d-drift 90s linear infinite;
+  animation-delay: -35s;
+}
+
+.d-cloud.far {
+  animation-duration: 130s;
+  animation-delay: -90s;
+}
+
+@keyframes d-drift {
+  from {
+    transform: translateX(-80px);
+  }
+
+  to {
+    transform: translateX(1080px);
+  }
+}
+
+.d-flag {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: d-flutter 1.2s ease-in-out infinite;
+}
+
+@keyframes d-flutter {
+
+  0%,
+  100% {
+    transform: skewY(-5deg) scaleX(1);
+  }
+
+  50% {
+    transform: skewY(6deg) scaleX(0.88);
+  }
+}
+
+/* some of the crowd bounce with excitement */
+.d-fan {
+  animation: d-cheer 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes d-cheer {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-3px);
+  }
+}
+
+/* ---------- Track ---------- */
+.d-rail {
+  height: 12px;
+  background:
+    linear-gradient(#ffffff, #ffffff) left top / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, #ffffff 0 4px, transparent 4px 44px),
+    #9c7248;
+}
+
+.d-track {
+  --horse: 84px;
+  --finish: 52px;   /* distance of the finish line from the right edge */
+
+  position: relative;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(90, 55, 25, 0.13) 0 2px, transparent 3px) 0 0 / 46px 38px,
+    radial-gradient(circle at 70% 70%, rgba(255, 235, 200, 0.12) 0 2px, transparent 3px) 0 0 / 58px 44px,
+    linear-gradient(180deg, #b98a5e, #a67a50);
+}
+
+/* the checkered finish line, running across every lane */
+.d-finish {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: var(--finish);
+  width: 12px;
+  background:
+    conic-gradient(#1c1c1c 25%, #ffffff 0 50%, #1c1c1c 0 75%, #ffffff 0) 0 0 / 12px 12px;
+  opacity: 0.9;
+}
+
+/* the red-and-white finish post */
+.d-finish i {
+  position: absolute;
+  left: 50%;
+  top: -22px;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0 30%, #c8102e 32% 62%, #ffffff 64%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+}
+
+.d-lane {
+  position: relative;
+  /* tall enough that the horse runs underneath the name and miles */
+  height: 86px;
+  border-bottom: 1.5px dashed rgba(255, 255, 255, 0.28);
+}
+
+.d-lane:last-child {
+  border-bottom: 0;
+}
+
+.d-tag,
+.d-miles {
+  position: absolute;
+  top: 5px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(50, 25, 5, 0.75);
+  font-size: 0.92rem;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.d-tag {
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+}
+
+/* numbered badge in the jockey's silks */
+.d-tag b {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1.5px solid #fff;
+  color: #fff;
+  font-size: 0.78rem;
+  text-align: center;
+  line-height: 17px;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.d-miles {
+  right: calc(var(--finish) + 22px);
+  opacity: 0.95;
+}
+
+.d-miles strong {
+  color: #fff3c4;
+  font-size: 1.02rem;
+}
+
+.d-horse {
+  position: absolute;
+  bottom: -2px;
+  /* at 100% the horse's nose is on the finish line */
+  left: calc(6px + (100% - var(--finish) - var(--horse) - 2px) * var(--pct, 0) / 100);
+  width: var(--horse);
+  transition: left 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.horse {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.h-num {
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: 6.6px;
+  fill: #1d2b4f;
+}
+
+/* ---------- The gallop ----------
+   One stride: stretched out at 0%, gathered under the body at 50%. */
+.h-up,
+.h-low,
+.h-rock,
+.h-tail,
+.h-dust circle {
+  animation-duration: var(--gait, 0.52s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-delay: var(--offset, 0s);
+}
+
+.h-up,
+.h-low,
+.h-tail {
+  transform-origin: 0 0;
+}
+
+.h-up.hind {
+  animation-name: h-hind;
+}
+
+.h-low.hind {
+  animation-name: h-hock;
+}
+
+.h-up.front {
+  animation-name: h-front;
+}
+
+.h-low.front {
+  animation-name: h-knee;
+}
+
+/* the far-side legs trail the near side by a fraction of a stride */
+.h-up.far,
+.h-low.far {
+  animation-delay: calc(var(--offset, 0s) - var(--gait, 0.52s) * 0.14);
+}
+
+@keyframes h-hind {
+
+  0%,
+  100% {
+    transform: rotate(42deg);
+  }
+
+  50% {
+    transform: rotate(-38deg);
+  }
+}
+
+@keyframes h-hock {
+
+  0%,
+  100% {
+    transform: rotate(8deg);
+  }
+
+  28% {
+    transform: rotate(62deg);
+  }
+
+  55% {
+    transform: rotate(24deg);
+  }
+}
+
+@keyframes h-front {
+
+  0%,
+  100% {
+    transform: rotate(-48deg);
+  }
+
+  50% {
+    transform: rotate(34deg);
+  }
+}
+
+@keyframes h-knee {
+
+  0%,
+  100% {
+    transform: rotate(6deg);
+  }
+
+  50% {
+    transform: rotate(30deg);
+  }
+
+  76% {
+    transform: rotate(88deg);
+  }
+}
+
+.h-rock {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation-name: h-rock;
+}
+
+@keyframes h-rock {
+
+  0%,
+  100% {
+    transform: translateY(-2px) rotate(-2.5deg);
+  }
+
+  50% {
+    transform: translateY(0.6px) rotate(2.5deg);
+  }
+}
+
+.h-tail {
+  animation-name: h-tail;
+}
+
+@keyframes h-tail {
+
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+.h-dust circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation-name: h-dust;
+  animation-timing-function: ease-out;
+}
+
+.h-dust circle:nth-child(2) {
+  animation-delay: calc(var(--offset, 0s) - var(--gait, 0.52s) * 0.5);
+}
+
+@keyframes h-dust {
+  0% {
+    opacity: 0.75;
+    transform: translate(0, 0) scale(0.4);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-16px, -7px) scale(1.7);
+  }
+}
+
+/* Waiting at the start, or finished: stand still and swish the tail. */
+.d-lane.idle .h-up,
+.d-lane.idle .h-low,
+.d-lane.idle .h-rock,
+.d-lane.done .h-up,
+.d-lane.done .h-low,
+.d-lane.done .h-rock {
+  animation: none;
+}
+
+.d-lane.idle .h-dust,
+.d-lane.done .h-dust {
+  display: none;
+}
+
+.d-lane.idle .h-tail,
+.d-lane.done .h-tail {
+  animation: h-swish 2.6s ease-in-out infinite;
+  animation-delay: var(--offset, 0s);
+}
+
+@keyframes h-swish {
+
+  0%,
+  60%,
+  100% {
+    transform: rotate(38deg);
+  }
+
+  75% {
+    transform: rotate(8deg);
+  }
+
+  88% {
+    transform: rotate(50deg);
+  }
+}
+
+.h-garland {
+  display: none;
+}
+
+.d-lane.done .h-garland {
+  display: block;
+}
+
+.d-lane.done .d-miles strong {
+  color: #ffd75e;
+}
+
+@media (max-width: 720px) {
+  .d-head {
+    padding: 12px 14px 10px;
+  }
+
+  .d-head h2 {
+    font-size: 1.35rem;
+  }
+
+  .d-track {
+    --horse: 70px;
+    --finish: 34px;
+  }
+
+  .d-lane {
+    height: 76px;
+  }
+
+  .d-tag,
+  .d-miles {
+    font-size: 0.84rem;
+  }
+
+  .d-tag {
+    left: 7px;
+    gap: 5px;
+  }
+
+  .d-miles {
+    right: calc(var(--finish) + 18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .derby * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
