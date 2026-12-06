@@ -1,0 +1,499 @@
+/* Styles and animations for April's rain garden (scene.js) */
+
+.rain-garden {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid rgba(120, 190, 150, 0.7);
+  box-shadow: var(--card-shadow);
+  background: #ffffff;
+  margin-bottom: 26px;
+}
+
+.s-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px 12px;
+}
+
+.s-head h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--leaf);
+  white-space: nowrap;
+}
+
+.s-head span {
+  color: var(--card-muted);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* ---------- Sky ---------- */
+.s-sky {
+  /* sizes the plant maths below depends on */
+  --head: 78px;
+  --soil: 58px;     /* height of the soil band; plants root at its top */
+  --goal-y: 56px;   /* distance of the goal line from the top */
+
+  position: relative;
+  height: 450px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #9fc3dc 0%, #c5deea 45%, #e4f2ee 100%);
+}
+
+.s-sun {
+  position: absolute;
+  right: 9%;
+  top: 22px;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6c9 0%, #ffe07a 55%, rgba(255, 224, 122, 0) 72%);
+  animation: s-peek 9s ease-in-out infinite;
+}
+
+@keyframes s-peek {
+
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.s-cloud {
+  position: absolute;
+  width: 150px;
+  fill: #eef3f7;
+  opacity: 0.95;
+  animation: s-drift 85s linear infinite;
+}
+
+.s-cloud.one {
+  top: 10px;
+  animation-delay: -20s;
+}
+
+.s-cloud.two {
+  top: 34px;
+  width: 110px;
+  fill: #dbe5ec;
+  animation-duration: 110s;
+  animation-delay: -70s;
+}
+
+.s-cloud.three {
+  top: 2px;
+  width: 190px;
+  fill: #e4ecf2;
+  animation-duration: 140s;
+  animation-delay: -110s;
+}
+
+@keyframes s-drift {
+  from {
+    left: -200px;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+/* rain */
+.s-rain {
+  position: absolute;
+  inset: 0 0 var(--soil) 0;
+  overflow: hidden;
+}
+
+.s-drop {
+  position: absolute;
+  top: -6%;
+  width: 2px;
+  height: 13px;
+  border-radius: 2px;
+  background: #5f97c4;
+  transform: rotate(10deg);
+  animation: s-fall linear infinite;
+}
+
+@keyframes s-fall {
+  from {
+    top: -6%;
+  }
+
+  to {
+    top: 102%;
+  }
+}
+
+.s-goal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--goal-y);
+  border-top: 2px dashed rgba(47, 111, 78, 0.45);
+}
+
+.s-goal span {
+  position: absolute;
+  left: 10px;
+  top: -20px;
+  color: var(--leaf);
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.75;
+}
+
+/* ground */
+.s-soil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--soil);
+  background:
+    radial-gradient(circle at 12% 40%, #5c3a22 0 3px, transparent 4px),
+    radial-gradient(circle at 37% 70%, #5c3a22 0 2px, transparent 3px),
+    radial-gradient(circle at 63% 35%, #5c3a22 0 3px, transparent 4px),
+    radial-gradient(circle at 88% 65%, #5c3a22 0 2px, transparent 3px),
+    linear-gradient(180deg, #8a5a36, #6f4527);
+}
+
+.s-grass {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--soil) - 2px);
+  width: 100%;
+  height: 16px;
+  display: block;
+  fill: #58b05a;
+}
+
+.s-snail {
+  position: absolute;
+  bottom: calc(var(--soil) - 3px);
+  width: 40px;
+  animation: s-crawl 120s linear infinite;
+  animation-delay: -25s;
+}
+
+@keyframes s-crawl {
+  from {
+    left: -50px;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+.s-inch {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: s-inch 1.8s ease-in-out infinite;
+}
+
+@keyframes s-inch {
+
+  0%,
+  100% {
+    transform: scaleX(0.92);
+  }
+
+  50% {
+    transform: scaleX(1.05);
+  }
+}
+
+/* ---------- Plants ---------- */
+.plants {
+  position: absolute;
+  inset: 0 10px;
+  display: flex;
+}
+
+.f-col {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.f-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--soil);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(40, 20, 5, 0.7);
+}
+
+.f-name {
+  max-width: 100%;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.f-miles {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffe9a8;
+}
+
+/* The plant's height is its stem. At 0% it's a tiny sprout; at 100% the flower
+   sits centred on the goal line. */
+.f-plant {
+  position: absolute;
+  left: 50%;
+  bottom: var(--soil);
+  width: 0;
+  height: calc(8px + (100% - var(--soil) - var(--goal-y) - var(--head) / 2 - 8px) * var(--pct, 0) / 100);
+  transform-origin: bottom center;
+  animation: f-sway var(--sway, 4s) ease-in-out infinite alternate;
+  animation-delay: var(--offset, 0s);
+  transition: height 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes f-sway {
+  from {
+    transform: rotate(-2deg);
+  }
+
+  to {
+    transform: rotate(2deg);
+  }
+}
+
+.f-stem {
+  position: absolute;
+  left: -2.5px;
+  bottom: 0;
+  width: 5px;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #3f9a48, #5fba5a);
+}
+
+/* leaves unfold one at a time as the plant grows */
+.f-leaf {
+  position: absolute;
+  width: 26px;
+  transform: scale(0);
+  transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.f-leaf svg {
+  display: block;
+  width: 100%;
+}
+
+.f-leaf.a,
+.f-leaf.c {
+  left: 1px;
+  transform-origin: left center;
+}
+
+.f-leaf.b {
+  right: 1px;
+  transform-origin: right center;
+}
+
+.f-leaf.a {
+  bottom: 22%;
+}
+
+.f-leaf.b {
+  bottom: 44%;
+}
+
+.f-leaf.c {
+  bottom: 66%;
+}
+
+.f-col.leaf-a .f-leaf.a,
+.f-col.leaf-c .f-leaf.c {
+  transform: scale(1) rotate(-14deg);
+}
+
+.f-col.leaf-b .f-leaf.b {
+  transform: scale(1) rotate(14deg);
+}
+
+/* the left-hand leaf is the same drawing, mirrored */
+.f-leaf.b svg {
+  transform: scaleX(-1);
+}
+
+.f-top {
+  position: absolute;
+  left: calc(var(--head) / -2);
+  bottom: calc(100% - var(--head) * 0.12);
+  width: var(--head);
+}
+
+.f-head {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* which of the three head states is showing */
+.f-seed,
+.f-bud,
+.f-petals {
+  transform-box: view-box;
+  transform-origin: 30px 55px;
+  transition: transform 1.2s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.6s ease;
+}
+
+.f-seed {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.f-col.seedling .f-seed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.f-bud {
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+.f-col.budding .f-bud {
+  opacity: 1;
+  /* the bud swells from 55% to full size across its stage */
+  transform: scale(calc(0.55 + 0.45 * var(--pct, 0) / 50));
+}
+
+.f-petals {
+  opacity: 0;
+  transform: scale(0.15);
+}
+
+.f-col.flowering .f-petals {
+  opacity: 1;
+  transform: scale(calc(0.3 + 0.7 * var(--open, 0)));
+}
+
+/* Full bloom: the flower nods and a bee comes to visit. */
+.f-col.done .f-head {
+  animation: f-nod 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(255, 224, 122, 0.9));
+}
+
+@keyframes f-nod {
+
+  0%,
+  100% {
+    transform: rotate(-5deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(5deg) scale(1.05);
+  }
+}
+
+.f-bee {
+  position: absolute;
+  left: calc(50% - 9px);
+  top: calc(46% - 6px);
+  width: 18px;
+  display: none;
+}
+
+.f-col.done .f-bee {
+  display: block;
+  animation: f-orbit 3.2s linear infinite;
+  animation-delay: var(--offset, 0s);
+}
+
+@keyframes f-orbit {
+  from {
+    transform: rotate(0deg) translateX(calc(var(--head) * 0.62)) rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg) translateX(calc(var(--head) * 0.62)) rotate(-360deg);
+  }
+}
+
+.f-wing {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: f-buzz 0.12s linear infinite alternate;
+}
+
+@keyframes f-buzz {
+  from {
+    transform: scaleY(1);
+  }
+
+  to {
+    transform: scaleY(0.5);
+  }
+}
+
+@media (max-width: 720px) {
+  .s-head {
+    padding: 12px 14px 10px;
+  }
+
+  .s-sky {
+    --head: 58px;
+    --soil: 50px;
+    height: 410px;
+  }
+
+  .plants {
+    inset: 0 4px;
+  }
+
+  .f-name {
+    font-size: 0.74rem;
+  }
+
+  .f-miles {
+    font-size: 0.82rem;
+  }
+
+  .f-leaf {
+    width: 19px;
+  }
+
+  .f-stem {
+    left: -2px;
+    width: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .rain-garden * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -9,7 +9,8 @@ export const THEMES = {
   christmas: () => import("./christmas/theme.js"),
   winter: () => import("./winter/theme.js"),
   valentines: () => import("./valentines/theme.js"),
-  stpatricks: () => import("./stpatricks/theme.js")
+  stpatricks: () => import("./stpatricks/theme.js"),
+  showers: () => import("./showers/theme.js")
 };
 
 // Month number -> theme name. Months not listed use "default".
@@ -17,6 +18,7 @@ const BY_MONTH = {
   1: "winter",
   2: "valentines",
   3: "stpatricks",
+  4: "showers",
   12: "christmas"
 };
 

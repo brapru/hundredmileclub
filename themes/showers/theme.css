@@ -1,0 +1,112 @@
+/* April theme: a light, rainy-spring page. Soft sky background, white cards,
+   leaf-green headings and tulip-pink buttons.
+   The garden has its own styles in scene.css. */
+
+:root {
+  --leaf: #23694a;
+  --tulip: #d9487f;
+  --ink: #24403a;
+
+  --page-bg: linear-gradient(180deg, #d8ecf8 0%, #eaf6f1 50%, #f6fbe6 100%);
+  --text: var(--ink);
+  --font-body: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
+  --font-heading: "Fredoka", "Trebuchet MS", sans-serif;
+  --title: var(--leaf);
+  --kicker: var(--tulip);
+
+  --card-bg: #ffffff;
+  --card-text: var(--ink);
+  --card-muted: #6a857c;
+  --card-heading: var(--leaf);
+  --card-border: rgba(120, 190, 150, 0.55);
+  --card-shadow: 0 12px 28px rgba(40, 90, 70, 0.16);
+
+  --accent: #d9487f;
+  --accent-2: #f07aa5;
+  --accent-shadow: rgba(217, 72, 127, 0.35);
+  --secondary: #2f8f5b;
+  --secondary-2: #55b77f;
+  --secondary-shadow: rgba(47, 143, 91, 0.35);
+
+  --cell-bg: #ffffff;
+  --cell-border: rgba(120, 190, 150, 0.45);
+  --cell-label: #6a857c;
+  --cell-value: var(--leaf);
+  --cell-shadow: 0 8px 22px rgba(40, 90, 70, 0.12);
+
+  --track: #e4f0e8;
+  --ring-1: #d9487f;
+  --ring-2: #f7a8c4;
+  --miles: var(--leaf);
+  --input-border: #d3e6da;
+  --focus: #2f8f5b;
+}
+
+/* drifting blossom petals */
+.flake {
+  opacity: 0.75;
+}
+
+.flake svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+
+.hero h1 {
+  font-size: clamp(2.3rem, 7vw, 4rem);
+  font-weight: 600;
+}
+
+.hero .kicker {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+}
+
+.hero .date {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.section-title {
+  font-weight: 600;
+}
+
+.cell strong {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+/* summary icons: .g = green, .p = pink, .b = rain blue, .y = yellow */
+.ico .g {
+  fill: #4fae55;
+}
+
+.ico .p {
+  fill: #f07aa5;
+}
+
+.ico .b {
+  fill: #5f97c4;
+}
+
+.ico .y {
+  fill: #f6c93f;
+}
+
+.ico .gs {
+  fill: none;
+  stroke: #4fae55;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.card .name {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.card .status strong {
+  color: var(--leaf);
+}
