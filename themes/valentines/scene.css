@@ -1,0 +1,354 @@
+/* Styles and animations for February's heart balloons (scene.js) */
+
+.balloon-sky {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 173, 196, 0.6);
+  box-shadow: var(--card-shadow);
+  background: #fff5f3;
+  margin-bottom: 26px;
+}
+
+.v-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px 12px;
+}
+
+.v-head h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--berry);
+}
+
+.v-head span {
+  color: var(--card-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- The sky ---------- */
+.v-sky {
+  /* sizes the balloon maths below depends on */
+  --heart: 52px;
+  --ground: 40px;   /* where the strings are tied */
+  --goal-y: 58px;   /* distance of the goal line from the top */
+
+  position: relative;
+  height: 440px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #4a2468 0%, #9c3a7c 30%, #e8637f 60%, #ffb59a 86%, #ffd9b8 100%);
+}
+
+.v-sun {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  width: 190px;
+  height: 190px;
+  margin-left: -95px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3d1 0%, #ffd58a 38%, rgba(255, 190, 120, 0) 70%);
+  animation: v-sun 6s ease-in-out infinite;
+}
+
+@keyframes v-sun {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.v-cloud {
+  position: absolute;
+  width: 120px;
+  opacity: 0.55;
+  animation: v-drift 70s linear infinite;
+}
+
+.v-cloud.one {
+  top: 22%;
+}
+
+.v-cloud.two {
+  top: 38%;
+  width: 84px;
+  opacity: 0.4;
+  animation-duration: 95s;
+  animation-delay: -40s;
+}
+
+.v-cloud.three {
+  top: 15%;
+  width: 150px;
+  opacity: 0.45;
+  animation-duration: 120s;
+  animation-delay: -85s;
+}
+
+@keyframes v-drift {
+  from {
+    left: -160px;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+.v-birds {
+  position: absolute;
+  top: 20%;
+  width: 78px;
+  animation: v-fly 26s linear infinite;
+  animation-delay: -6s;
+}
+
+@keyframes v-fly {
+  0% {
+    left: -90px;
+    transform: translateY(20px);
+  }
+
+  25% {
+    transform: translateY(-14px);
+  }
+
+  50% {
+    left: 100%;
+    transform: translateY(8px);
+  }
+
+  /* then a pause off-screen before the next pass */
+  100% {
+    left: 100%;
+    transform: translateY(8px);
+  }
+}
+
+.v-wing {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: v-flap 0.5s ease-in-out infinite alternate;
+}
+
+.v-wing.late {
+  animation-delay: -0.25s;
+}
+
+@keyframes v-flap {
+  from {
+    transform: scaleY(1);
+  }
+
+  to {
+    transform: scaleY(0.25);
+  }
+}
+
+.v-trail {
+  animation: v-fade 1.4s ease-in-out infinite;
+}
+
+@keyframes v-fade {
+
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.v-goal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--goal-y);
+  border-top: 2px dashed rgba(255, 255, 255, 0.65);
+}
+
+.v-goal span {
+  position: absolute;
+  right: 12px;
+  top: -30px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--berry);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.v-hills {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 78px;
+  display: block;
+}
+
+/* ---------- Balloons ---------- */
+.balloons {
+  position: absolute;
+  inset: 0 10px;
+  display: flex;
+}
+
+.b-col {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.b-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(60, 10, 35, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The rig is the string; its height is how far the balloon has risen.
+   At 0% it's a short tether, at 100% the heart sits centred on the goal line. */
+.b-rig {
+  position: absolute;
+  left: 50%;
+  bottom: var(--ground);
+  width: 0;
+  height: calc(16px + (100% - var(--ground) - var(--goal-y) - var(--heart) / 2 - 16px) * var(--pct, 0) / 100);
+  transform-origin: bottom center;
+  animation: b-sway var(--sway, 5s) ease-in-out infinite alternate;
+  animation-delay: var(--offset, 0s);
+  transition: height 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes b-sway {
+  from {
+    transform: rotate(-2.4deg);
+  }
+
+  to {
+    transform: rotate(2.4deg);
+  }
+}
+
+.b-string {
+  position: absolute;
+  left: -1px;
+  bottom: 0;
+  width: 1.5px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.b-heart {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 4px);
+  width: var(--heart);
+  margin-left: calc(var(--heart) / -2);
+  overflow: visible;
+  filter: drop-shadow(0 4px 6px rgba(70, 10, 40, 0.3));
+}
+
+.b-beat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: b-beat 2.6s ease-in-out infinite;
+  animation-delay: var(--offset, 0s);
+}
+
+@keyframes b-beat {
+
+  0%,
+  28%,
+  100% {
+    transform: scale(1);
+  }
+
+  8% {
+    transform: scale(1.09);
+  }
+
+  16% {
+    transform: scale(1);
+  }
+
+  22% {
+    transform: scale(1.06);
+  }
+}
+
+.b-miles {
+  fill: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.b-miles.long {
+  font-size: 10.5px;
+}
+
+/* Reached the goal: a golden glow and a quicker heartbeat. */
+.b-col.done .b-heart {
+  filter: drop-shadow(0 0 10px rgba(255, 221, 130, 0.95));
+}
+
+.b-col.done .b-beat {
+  animation-duration: 1.3s;
+}
+
+@media (max-width: 720px) {
+  .v-head {
+    padding: 12px 14px 10px;
+  }
+
+  .v-sky {
+    --heart: 42px;
+    --ground: 34px;
+    height: 400px;
+  }
+
+  .balloons {
+    inset: 0 4px;
+  }
+
+  .b-name {
+    font-size: 0.74rem;
+    bottom: 9px;
+  }
+
+  .v-hills {
+    height: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .balloon-sky * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

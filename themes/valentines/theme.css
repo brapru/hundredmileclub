@@ -1,0 +1,124 @@
+/* Valentine's theme (February): berry background, blush cards, rose accents.
+   The heart balloons have their own styles in scene.css. */
+
+:root {
+  --berry: #a3204a;
+  --rose: #e03e6b;
+  --blush: #ffc2d1;
+  --ink: #3d1a2b;
+
+  --page-bg:
+    radial-gradient(1000px 520px at 85% -10%, rgba(255, 143, 171, 0.22), transparent 60%),
+    linear-gradient(180deg, #2c0b22 0%, #5a1638 45%, #8c2450 100%);
+  --text: #fff1f3;
+  --font-body: "Quicksand", "Avenir Next", "Segoe UI", sans-serif;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --title: #ffffff;
+  --kicker: var(--blush);
+
+  --card-bg: linear-gradient(180deg, #ffffff, #fff0f1);
+  --card-text: var(--ink);
+  --card-muted: #8a6272;
+  --card-heading: var(--berry);
+  --card-border: rgba(255, 173, 196, 0.6);
+  --card-shadow: 0 14px 34px rgba(30, 0, 15, 0.35);
+
+  --accent: #c2255c;
+  --accent-2: #f06595;
+  --accent-shadow: rgba(194, 37, 92, 0.45);
+  --secondary: #6d2a52;
+  --secondary-2: #96467a;
+  --secondary-shadow: rgba(40, 5, 25, 0.45);
+
+  --cell-bg: rgba(255, 255, 255, 0.08);
+  --cell-border: rgba(255, 173, 196, 0.35);
+  --cell-label: #f5c6d3;
+  --cell-value: #ffffff;
+  --cell-shadow: none;
+
+  --track: #fbdde4;
+  --ring-1: #c2255c;
+  --ring-2: #ff8fab;
+  --miles: var(--berry);
+  --input-border: #f3cdd7;
+  --focus: #c2255c;
+}
+
+/* Hearts drift upward instead of falling. */
+.flake {
+  top: auto;
+  bottom: -6%;
+  color: #ff8fab;
+  opacity: 0.5;
+  animation-name: v-rise;
+}
+
+@keyframes v-rise {
+  from {
+    transform: translate3d(0, 10vh, 0) rotate(-12deg);
+  }
+
+  to {
+    transform: translate3d(var(--drift, 0px), -115vh, 0) rotate(14deg);
+  }
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6.5vw, 3.8rem);
+  font-style: italic;
+  text-shadow: 0 0 28px rgba(255, 143, 171, 0.45);
+}
+
+.hero .kicker {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+}
+
+.hero .date {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.section-title {
+  font-style: italic;
+}
+
+.cell {
+  backdrop-filter: blur(2px);
+}
+
+.cell strong {
+  font-size: 1.6rem;
+}
+
+/* summary icons: .p = blush pink, .w = white */
+.ico .p {
+  fill: var(--blush);
+}
+
+.ico .w {
+  fill: #fff;
+}
+
+.ico .ps,
+.ico .ws {
+  fill: none;
+  stroke: var(--blush);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ico .ws {
+  stroke: #fff;
+}
+
+.card .name {
+  font-size: 1.4rem;
+}
+
+.card .status strong {
+  color: var(--berry);
+}
