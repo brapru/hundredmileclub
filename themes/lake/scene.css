@@ -1,0 +1,568 @@
+/* Styles and animations for August's day on the lake (scene.js) */
+
+.lake {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid rgba(31, 111, 156, 0.5);
+  box-shadow: var(--card-shadow);
+  background: #ffffff;
+  margin-bottom: 26px;
+}
+
+.l-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px 12px;
+}
+
+.l-head h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--lake);
+  white-space: nowrap;
+}
+
+.l-head span {
+  color: var(--card-muted);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* ---------- The far shore ---------- */
+.l-view {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #74c3ee 0%, #cfeaf8 62%);
+}
+
+.l-sun {
+  position: absolute;
+  right: 12%;
+  top: 16px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #ffe27a;
+  box-shadow: 0 0 0 10px rgba(255, 226, 122, 0.35), 0 0 0 22px rgba(255, 226, 122, 0.16);
+  animation: l-sun 5s ease-in-out infinite alternate;
+}
+
+@keyframes l-sun {
+  to {
+    box-shadow: 0 0 0 14px rgba(255, 226, 122, 0.28), 0 0 0 30px rgba(255, 226, 122, 0.1);
+  }
+}
+
+.l-cloud {
+  position: absolute;
+  top: 12px;
+  width: 110px;
+  fill: #fff;
+  opacity: 0.92;
+  animation: l-drift 100s linear infinite;
+  animation-delay: -62s;
+}
+
+.l-cloud.two {
+  top: 40px;
+  width: 74px;
+  opacity: 0.78;
+  animation-duration: 140s;
+  animation-delay: -20s;
+}
+
+@keyframes l-drift {
+  from {
+    left: -130px;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+.l-shore {
+  position: absolute;
+  left: 0;
+  bottom: 22%;
+  width: 100%;
+  height: 50%;
+  display: block;
+}
+
+.l-cabin,
+.l-boathouse {
+  position: absolute;
+  bottom: 23%;
+}
+
+.l-cabin {
+  left: 5%;
+  height: 31%;
+  overflow: visible;
+}
+
+.l-boathouse {
+  right: 4%;
+  height: 28%;
+}
+
+.l-chimney circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: l-puff 4s ease-out infinite;
+}
+
+.l-chimney circle:nth-child(2) {
+  animation-delay: -2s;
+}
+
+@keyframes l-puff {
+  0% {
+    opacity: 0.8;
+    transform: translate(0, 0) scale(0.5);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(10px, -30px) scale(2);
+  }
+}
+
+/* the far side of the lake, where the wildlife is */
+.l-far {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24%;
+  background: linear-gradient(180deg, #58b7d6 0%, #3fa9cc 100%);
+}
+
+.l-glint {
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='18'%3E%3Cpath d='M4 5 h16 M48 12 h22' stroke='white' stroke-opacity='0.5' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  animation: l-shimmer 7s linear infinite;
+}
+
+@keyframes l-shimmer {
+  to {
+    background-position-x: 90px;
+  }
+}
+
+.l-sail {
+  position: absolute;
+  bottom: 40%;
+  width: 30px;
+  transform-origin: center bottom;
+  animation: l-sail 80s linear infinite, l-tilt 3.4s ease-in-out infinite alternate;
+  animation-delay: -30s, 0s;
+}
+
+@keyframes l-sail {
+  from {
+    left: 100%;
+  }
+
+  to {
+    left: -40px;
+  }
+}
+
+@keyframes l-tilt {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+/* a mother duck and three ducklings paddling across */
+.l-ducks {
+  position: absolute;
+  bottom: 12%;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: 5px;
+  animation: l-paddle 70s linear infinite;
+  animation-delay: -18s;
+}
+
+@keyframes l-paddle {
+  from {
+    left: -110px;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+.l-duck {
+  display: block;
+  animation: l-dip 1.3s ease-in-out infinite alternate;
+}
+
+.l-duck.small {
+  animation-delay: -0.4s;
+}
+
+.l-duck.small.b {
+  animation-delay: -0.8s;
+}
+
+.l-duck.small.c {
+  animation-delay: -1.1s;
+}
+
+@keyframes l-dip {
+  from {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  to {
+    transform: translateY(1.6px) rotate(3deg);
+  }
+}
+
+/* a fish jumps now and then */
+.l-jump {
+  position: absolute;
+  left: 62%;
+  bottom: 30%;
+  width: 22px;
+}
+
+.l-jump svg {
+  display: block;
+  width: 100%;
+  opacity: 0;
+  animation: l-leap 8s ease-in-out infinite;
+  animation-delay: -2s;
+}
+
+@keyframes l-leap {
+
+  0%,
+  80% {
+    opacity: 0;
+    transform: translate(-14px, 8px) rotate(-50deg);
+  }
+
+  82% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+    transform: translate(0, -22px) rotate(0deg);
+  }
+
+  98% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(14px, 8px) rotate(50deg);
+  }
+}
+
+.l-jump i {
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  bottom: -5px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  opacity: 0;
+  animation: l-ring 8s ease-out infinite;
+  animation-delay: -2s;
+}
+
+@keyframes l-ring {
+
+  0%,
+  80% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  83% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+/* ---------- The water and its boats ---------- */
+.l-water {
+  --boat: 112px;
+  --row: 80px;
+  --pier: 34px;
+
+  position: relative;
+  padding: 10px 0 6px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M6 10 q8 -5 16 0 t16 0 M66 30 q8 -5 16 0 t16 0' fill='none' stroke='white' stroke-opacity='0.22' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #3fa9cc 0%, #2f9fc4 30%, #2488b0 100%);
+  animation: l-current 12s linear infinite;
+}
+
+@keyframes l-current {
+  to {
+    background-position: -120px 0, 0 0;
+  }
+}
+
+/* the pier down the far side: planks, with posts at each end */
+.l-pier {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: var(--pier);
+  background:
+    repeating-linear-gradient(180deg, #b98a5e 0 13px, #8f6a45 13px 15px);
+  box-shadow: -3px 0 0 #6f5236, -6px 4px 8px rgba(0, 40, 60, 0.3);
+}
+
+.l-pier::before,
+.l-pier::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #6f5236;
+  box-shadow: 0 0 0 2px #f6f1e1 inset;
+}
+
+.l-pier::before {
+  top: 8px;
+}
+
+.l-pier::after {
+  bottom: 8px;
+}
+
+.l-row {
+  position: relative;
+  height: var(--row);
+}
+
+/* the wake trailing back to where they set off */
+.l-row::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  bottom: 9px;
+  height: 7px;
+  width: calc((100% - var(--pier) - var(--boat) - 14px) * var(--pct, 0) / 100 + 14px);
+  border-radius: 6px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75));
+  transition: width 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.l-vessel {
+  position: absolute;
+  bottom: 0;
+  /* at 100% the bow is against the pier */
+  left: calc(4px + (100% - var(--pier) - var(--boat) - 10px) * var(--pct, 0) / 100);
+  width: var(--boat);
+  transition: left 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.l-boat {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.l-label {
+  position: absolute;
+  left: calc(100% + 6px);
+  bottom: 16px;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 50, 80, 0.7);
+}
+
+.l-label b {
+  font-weight: 800;
+}
+
+.l-label i {
+  font-style: normal;
+  font-weight: 800;
+  color: #ffe27a;
+}
+
+.l-row.flip .l-label {
+  left: auto;
+  right: calc(100% + 6px);
+}
+
+/* every boat rocks gently on the water, moving or not */
+.l-rock {
+  transform-origin: 0 0;
+  animation: l-rock var(--bob, 2.4s) ease-in-out infinite alternate;
+  animation-delay: var(--offset, 0s);
+}
+
+@keyframes l-rock {
+  from {
+    transform: translateY(-0.6px) rotate(-1.4deg);
+  }
+
+  to {
+    transform: translateY(1.2px) rotate(1.4deg);
+  }
+}
+
+/* ripples lapping along the hull */
+.l-lap {
+  animation: l-lap 1.6s linear infinite;
+}
+
+@keyframes l-lap {
+  to {
+    transform: translateX(-10px);
+  }
+}
+
+.l-pennant {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: l-flutter 0.9s ease-in-out infinite;
+}
+
+@keyframes l-flutter {
+
+  0%,
+  100% {
+    transform: skewY(-6deg) scaleX(1);
+  }
+
+  50% {
+    transform: skewY(8deg) scaleX(0.85);
+  }
+}
+
+/* spray kicked up by the motor */
+.l-spray circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: l-spray 1s ease-out infinite;
+  animation-delay: var(--offset, 0s);
+}
+
+.l-spray circle:nth-child(2) {
+  animation-delay: calc(var(--offset, 0s) - 0.33s);
+}
+
+.l-spray circle:nth-child(3) {
+  animation-delay: calc(var(--offset, 0s) - 0.66s);
+}
+
+@keyframes l-spray {
+  0% {
+    opacity: 0.9;
+    transform: translate(0, 0) scale(0.4);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-16px, -7px) scale(1.5);
+  }
+}
+
+/* Not set off yet, or tied up at the pier: motor off. */
+.l-row.idle .l-spray,
+.l-row.done .l-spray {
+  display: none;
+}
+
+.l-row.idle::before {
+  display: none;
+}
+
+/* Arrived: everyone aboard cheers. */
+.l-row.done .l-rider {
+  animation: l-cheer 0.42s ease-out infinite alternate;
+}
+
+.l-row.done .l-rider:nth-of-type(2) {
+  animation-delay: -0.2s;
+}
+
+@keyframes l-cheer {
+  to {
+    transform: translateY(-2.4px);
+  }
+}
+
+.l-row.done .l-label i::after {
+  content: " ★";
+}
+
+@media (max-width: 720px) {
+  .l-head {
+    padding: 12px 14px 10px;
+  }
+
+  .l-head h2 {
+    font-size: 1.25rem;
+  }
+
+  .l-view {
+    height: 180px;
+  }
+
+  .l-water {
+    --boat: 86px;
+    --row: 62px;
+    --pier: 22px;
+  }
+
+  .l-label {
+    font-size: 0.84rem;
+    bottom: 12px;
+    left: calc(100% + 4px);
+  }
+
+  .l-row.flip .l-label {
+    right: calc(100% + 4px);
+  }
+
+  .l-cabin {
+    left: 2%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .lake * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,105 @@
+/* Lake theme (August): a bright day on the water. Sky-to-lake background,
+   white cards, lake-blue headings and life-jacket-orange buttons.
+   The boat cruise has its own styles in scene.css. */
+
+:root {
+  --lake: #17587f;
+  --jacket: #e8701a;
+  --ink: #1b3f55;
+
+  --page-bg: linear-gradient(180deg, #d3ecfa 0%, #e6f5f4 50%, #dff0e2 100%);
+  --text: var(--ink);
+  --font-body: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
+  --font-heading: "Fredoka", "Avenir Next", "Segoe UI", sans-serif;
+  --title: var(--lake);
+  --kicker: var(--jacket);
+
+  --card-bg: #ffffff;
+  --card-text: var(--ink);
+  --card-muted: #5f7b8a;
+  --card-heading: var(--lake);
+  --card-border: rgba(31, 111, 156, 0.35);
+  --card-shadow: 0 12px 28px rgba(23, 88, 127, 0.16);
+
+  --accent: #e8701a;
+  --accent-2: #f79a3e;
+  --accent-shadow: rgba(232, 112, 26, 0.35);
+  --secondary: #17587f;
+  --secondary-2: #2f86b5;
+  --secondary-shadow: rgba(23, 88, 127, 0.35);
+
+  --cell-bg: #ffffff;
+  --cell-border: rgba(31, 111, 156, 0.3);
+  --cell-label: #5f7b8a;
+  --cell-value: var(--lake);
+  --cell-shadow: 0 8px 22px rgba(23, 88, 127, 0.12);
+
+  --track: #e2eff4;
+  --ring-1: #1f6f9c;
+  --ring-2: #58c3d6;
+  --miles: var(--lake);
+  --input-border: #cfe2ea;
+  --focus: #17587f;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 8.4vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.hero .kicker {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+}
+
+.hero .date {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.section-title,
+.card .name,
+.cell strong,
+.grid.wide .card h2 {
+  font-weight: 600;
+}
+
+.cell strong {
+  font-size: 1.6rem;
+}
+
+/* summary icons: .l = lake blue, .o = orange, .w = white, .s = silver */
+.ico .l {
+  fill: #1f6f9c;
+}
+
+.ico .o {
+  fill: #e8701a;
+}
+
+.ico .w {
+  fill: #ffffff;
+}
+
+.ico .s {
+  fill: #c3ccd3;
+}
+
+.ico .ls {
+  fill: none;
+  stroke: #2f9fc4;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card .name {
+  font-size: 1.4rem;
+}
+
+.card .status strong {
+  color: var(--jacket);
+}

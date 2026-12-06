@@ -13,7 +13,8 @@ export const THEMES = {
   showers: () => import("./showers/theme.js"),
   derby: () => import("./derby/theme.js"),
   corolla: () => import("./corolla/theme.js"),
-  fourth: () => import("./fourth/theme.js")
+  fourth: () => import("./fourth/theme.js"),
+  lake: () => import("./lake/theme.js")
 };
 
 // Month number -> theme name. Months not listed use "default".
@@ -25,6 +26,7 @@ const BY_MONTH = {
   5: "derby",
   6: "corolla",
   7: "fourth",
+  8: "lake",
   12: "christmas"
 };
 
