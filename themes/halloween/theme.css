@@ -1,0 +1,101 @@
+/* Halloween theme (October): midnight purple, pumpkin-orange buttons and
+   cream cards. The night sky has its own styles in scene.css. */
+
+:root {
+  --pumpkin: #e8650f;
+  --plum: #4a2378;
+  --ink: #26183d;
+
+  --page-bg:
+    radial-gradient(900px 460px at 80% -8%, rgba(255, 138, 31, 0.2), transparent 62%),
+    linear-gradient(180deg, #0e0719 0%, #1c0f33 50%, #2b1548 100%);
+  --text: #f3ecff;
+  --font-body: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
+  --font-heading: "Creepster", "Chalkduster", fantasy;
+  --title: #ff8a1f;
+  --kicker: #c9a8ff;
+
+  --card-bg: linear-gradient(180deg, #fffaf0, #f7ecd9);
+  --card-text: var(--ink);
+  --card-muted: #766a8c;
+  --card-heading: var(--plum);
+  --card-border: rgba(255, 138, 31, 0.6);
+  --card-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+
+  --accent: #e8650f;
+  --accent-2: #ff8f33;
+  --accent-shadow: rgba(232, 101, 15, 0.5);
+  --secondary: #4a2378;
+  --secondary-2: #6d3bab;
+  --secondary-shadow: rgba(20, 5, 40, 0.6);
+
+  --cell-bg: rgba(255, 255, 255, 0.07);
+  --cell-border: rgba(201, 168, 255, 0.35);
+  --cell-label: #c7b8e0;
+  --cell-value: #ffb15c;
+  --cell-shadow: none;
+
+  --track: #e8dfcd;
+  --ring-1: #e8650f;
+  --ring-2: #8a4fd3;
+  --miles: var(--plum);
+  --input-border: #e0d5be;
+  --focus: #4a2378;
+}
+
+/* candy corn and little bats drifting down */
+.flake {
+  opacity: 0.75;
+}
+
+.flake svg {
+  width: 0.95em;
+  height: 0.95em;
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 9vw, 4.8rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 2px;
+  text-shadow: 0 4px 0 #2b1548, 0 0 26px rgba(255, 138, 31, 0.4);
+}
+
+.hero .kicker {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+}
+
+.hero .date {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.section-title {
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  font-size: 2.1rem;
+}
+
+.card .name,
+.grid.wide .card h2 {
+  font-weight: 400;
+  letter-spacing: 1px;
+  font-size: 1.6rem;
+}
+
+.cell {
+  backdrop-filter: blur(2px);
+}
+
+.cell strong {
+  font-weight: 400;
+  letter-spacing: 1px;
+  font-size: 1.75rem;
+}
+
+.card .status strong {
+  color: var(--pumpkin);
+}

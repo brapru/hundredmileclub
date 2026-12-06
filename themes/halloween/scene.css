@@ -1,0 +1,569 @@
+/* Styles and animations for October's Halloween night (scene.js) */
+
+.haunt {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 138, 31, 0.6);
+  box-shadow: var(--card-shadow);
+  background: #150c26;
+  margin-bottom: 26px;
+}
+
+.h-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px 10px;
+  background: #150c26;
+}
+
+.h-head h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: #ff8a1f;
+  white-space: nowrap;
+}
+
+.h-head span {
+  color: #b9a9d6;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* ---------- The night ---------- */
+.h-night {
+  --flyer: 70px;
+  --row: 66px;
+  --ground: 96px;    /* height of the hill along the bottom */
+  --house: 96px;     /* room the haunted house takes on the right */
+
+  position: relative;
+  overflow: hidden;
+  padding: 16px 0 var(--ground);
+  background: linear-gradient(180deg, #120a26 0%, #2a1650 55%, #5a2a6e 85%, #a3482f 100%);
+}
+
+.h-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  animation: h-twinkle 3.8s ease-in-out infinite;
+}
+
+@keyframes h-twinkle {
+
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.h-moon {
+  position: absolute;
+  right: 17%;
+  top: 22px;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(180, 160, 110, 0.5) 0 9px, transparent 10px),
+    radial-gradient(circle at 62% 60%, rgba(180, 160, 110, 0.45) 0 13px, transparent 14px),
+    radial-gradient(circle at 30% 70%, rgba(180, 160, 110, 0.4) 0 6px, transparent 7px),
+    #f6e9b8;
+  box-shadow: 0 0 50px 16px rgba(246, 233, 184, 0.3);
+  animation: h-moon 5s ease-in-out infinite alternate;
+}
+
+@keyframes h-moon {
+  to {
+    box-shadow: 0 0 70px 26px rgba(246, 233, 184, 0.22);
+  }
+}
+
+/* wisps of cloud crossing the moon */
+.h-cloud {
+  position: absolute;
+  top: 54px;
+  width: 190px;
+  height: 20px;
+  border-radius: 20px;
+  background: rgba(40, 24, 70, 0.5);
+  box-shadow: 46px -12px 0 -3px rgba(40, 24, 70, 0.5);
+  animation: h-drift 60s linear infinite;
+  animation-delay: -24s;
+}
+
+.h-cloud.b {
+  top: 96px;
+  width: 130px;
+  height: 14px;
+  opacity: 0.8;
+  animation-duration: 85s;
+  animation-delay: -60s;
+}
+
+@keyframes h-drift {
+  from {
+    left: 100%;
+  }
+
+  to {
+    left: -260px;
+  }
+}
+
+.h-flock {
+  position: absolute;
+  top: 12%;
+  width: 78px;
+  animation: h-flock 26s linear infinite;
+  animation-delay: -9s;
+}
+
+@keyframes h-flock {
+  0% {
+    left: -90px;
+    transform: translateY(0);
+  }
+
+  35% {
+    transform: translateY(26px);
+  }
+
+  70% {
+    left: 100%;
+    transform: translateY(-8px);
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+.h-flap {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: h-flap 0.32s ease-in-out infinite alternate;
+}
+
+.h-flap.b {
+  animation-delay: -0.16s;
+}
+
+@keyframes h-flap {
+  to {
+    transform: scaleY(0.4);
+  }
+}
+
+/* a spider lowering itself on a thread */
+.h-spider {
+  position: absolute;
+  left: 30%;
+  top: 0;
+  width: 22px;
+  padding-top: 0;
+  animation: h-drop 7s ease-in-out infinite alternate;
+}
+
+.h-spider::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 1px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.h-spider svg {
+  display: block;
+  width: 100%;
+}
+
+@keyframes h-drop {
+  from {
+    transform: translateY(-6px);
+  }
+
+  to {
+    transform: translateY(58px);
+  }
+}
+
+/* ---------- The hill ---------- */
+.h-hill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--ground);
+  display: block;
+}
+
+.h-tree {
+  position: absolute;
+  left: 1%;
+  bottom: 44px;
+  width: 92px;
+}
+
+.h-blink {
+  animation: h-blink 4.6s steps(1) infinite;
+}
+
+@keyframes h-blink {
+
+  0%,
+  92%,
+  100% {
+    opacity: 1;
+  }
+
+  94% {
+    opacity: 0;
+  }
+}
+
+.h-house {
+  position: absolute;
+  right: 4px;
+  bottom: 26px;
+  height: min(78%, 330px);
+  overflow: visible;
+}
+
+.h-lit {
+  animation: h-flicker 3.4s steps(1) infinite;
+}
+
+@keyframes h-flicker {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  41% {
+    opacity: 0.55;
+  }
+
+  44% {
+    opacity: 1;
+  }
+
+  78% {
+    opacity: 0.7;
+  }
+
+  81% {
+    opacity: 1;
+  }
+}
+
+.h-vane {
+  transform-origin: 92px -5px;
+  animation: h-vane 5s ease-in-out infinite alternate;
+}
+
+@keyframes h-vane {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(-1);
+  }
+}
+
+.h-stone,
+.h-pumpkin {
+  position: absolute;
+  bottom: 30px;
+  overflow: visible;
+}
+
+.h-pumpkin {
+  bottom: 24px;
+}
+
+.h-candle {
+  animation: h-candle 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes h-candle {
+  from {
+    opacity: 0.65;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.h-fog {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 0;
+  height: 46px;
+  background:
+    radial-gradient(60px 16px at 10% 60%, rgba(220, 210, 255, 0.22), transparent 70%),
+    radial-gradient(90px 18px at 36% 40%, rgba(220, 210, 255, 0.18), transparent 70%),
+    radial-gradient(70px 16px at 62% 66%, rgba(220, 210, 255, 0.2), transparent 70%),
+    radial-gradient(100px 20px at 88% 44%, rgba(220, 210, 255, 0.18), transparent 70%);
+  animation: h-fog 16s ease-in-out infinite alternate;
+}
+
+@keyframes h-fog {
+  from {
+    transform: translateX(-8%);
+  }
+
+  to {
+    transform: translateX(8%);
+  }
+}
+
+/* ---------- Flyers ---------- */
+.h-rows {
+  position: relative;
+}
+
+.h-row {
+  position: relative;
+  height: var(--row);
+}
+
+/* a trail of sparkles back to where they took off */
+.h-row::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 52%;
+  height: 4px;
+  width: calc((100% - var(--house) - var(--flyer) - 12px) * var(--pct, 0) / 100 + 6px);
+  background: radial-gradient(circle, var(--accent, #ff8a1f) 0 1.4px, transparent 1.9px) 0 0 / 13px 4px repeat-x;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000);
+  mask-image: linear-gradient(90deg, transparent, #000);
+  transition: width 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.h-fly {
+  position: absolute;
+  bottom: 0;
+  /* at 100% the flyer has arrived at the front door */
+  left: calc(6px + (100% - var(--house) - var(--flyer) - 8px) * var(--pct, 0) / 100);
+  width: var(--flyer);
+  transition: left 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.h-flyer {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  /* a moonlit edge, so the dark ones show against the night */
+  filter: drop-shadow(0 0 1.5px rgba(225, 205, 255, 0.95)) drop-shadow(0 0 6px rgba(190, 150, 255, 0.5));
+}
+
+.h-label {
+  position: absolute;
+  left: calc(100% + 2px);
+  bottom: 20px;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  color: #fff;
+  text-shadow: 0 1px 3px #000, 0 0 8px rgba(20, 8, 40, 0.9);
+}
+
+.h-label b {
+  font-weight: 800;
+}
+
+.h-label i {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--accent, #ff8a1f);
+}
+
+.h-row.flip .h-label {
+  left: auto;
+  right: calc(100% + 2px);
+}
+
+/* everyone bobs in the air, each to their own rhythm */
+.h-hover {
+  animation: h-hover var(--float, 1.6s) ease-in-out infinite alternate;
+  animation-delay: var(--offset, 0s);
+}
+
+@keyframes h-hover {
+  from {
+    transform: translateY(-3px) rotate(-3deg);
+  }
+
+  to {
+    transform: translateY(3px) rotate(2deg);
+  }
+}
+
+.h-cape,
+.h-tail {
+  transform-origin: 0 0;
+  animation: h-whip 0.5s ease-in-out infinite alternate;
+  animation-delay: var(--offset, 0s);
+}
+
+@keyframes h-whip {
+  from {
+    transform: rotate(-12deg);
+  }
+
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+.h-tail {
+  animation-duration: 0.9s;
+}
+
+.h-bristle {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: h-bristle 0.24s ease-in-out infinite alternate;
+}
+
+@keyframes h-bristle {
+  to {
+    transform: scaleY(0.82);
+  }
+}
+
+.h-wisp {
+  transform-origin: 2px -6px;
+  animation: h-wisp 1.1s ease-in-out infinite alternate;
+  animation-delay: var(--offset, 0s);
+}
+
+@keyframes h-wisp {
+  from {
+    transform: skewX(-5deg) scaleX(1);
+  }
+
+  to {
+    transform: skewX(6deg) scaleX(0.95);
+  }
+}
+
+.h-wing {
+  transform-origin: -3px -2px;
+  animation: h-beat 0.26s ease-in-out infinite alternate;
+}
+
+.h-wing.r {
+  transform-origin: 5px -2px;
+}
+
+@keyframes h-beat {
+  from {
+    transform: scaleY(1);
+  }
+
+  to {
+    transform: scaleY(-0.55);
+  }
+}
+
+/* Not taken off yet: hovering by the old tree, no trail. */
+.h-row.idle::before {
+  display: none;
+}
+
+/* Arrived: a happy little spin on the doorstep. */
+.h-row.done .h-hover {
+  animation: h-arrive 0.5s ease-out infinite alternate;
+}
+
+@keyframes h-arrive {
+  from {
+    transform: translateY(2px) rotate(-6deg);
+  }
+
+  to {
+    transform: translateY(-6px) rotate(6deg);
+  }
+}
+
+.h-row.done .h-label i::after {
+  content: " ★";
+}
+
+@media (max-width: 720px) {
+  .h-head {
+    padding: 10px 14px 8px;
+  }
+
+  .h-head h2 {
+    font-size: 1.3rem;
+  }
+
+  .h-head span {
+    font-size: 0.85rem;
+  }
+
+  .h-night {
+    --flyer: 54px;
+    --row: 56px;
+    --ground: 80px;
+    --house: 48px;
+  }
+
+  .h-moon {
+    width: 74px;
+    height: 74px;
+    right: 22%;
+    top: 16px;
+  }
+
+  .h-house {
+    height: 176px;
+    right: 0;
+    bottom: 22px;
+  }
+
+  .h-tree {
+    width: 62px;
+    left: -6px;
+    bottom: 34px;
+  }
+
+  .h-label {
+    font-size: 0.84rem;
+    bottom: 15px;
+  }
+
+  .h-stone,
+  .h-pumpkin {
+    scale: 0.82;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .haunt * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
