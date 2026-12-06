@@ -1,0 +1,218 @@
+/* Styles and animations for the Nazareth-to-Bethlehem map (scene.js) */
+
+/* ---------- Journey map ---------- */
+.journey {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid rgba(233, 185, 73, 0.55);
+  box-shadow: var(--card-shadow), inset 0 0 0 4px rgba(255, 255, 255, 0.04);
+  margin-bottom: 14px;
+  background: #0a1626;
+}
+
+.journey svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.star-twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+#bethStar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseStar 3.5s ease-in-out infinite;
+}
+
+@keyframes pulseStar {
+
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 6px rgba(246, 216, 132, 0.8));
+  }
+
+  50% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 16px rgba(246, 216, 132, 1));
+  }
+}
+
+#starRays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 60s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Movement only animates once the map has been placed (.animate is added by
+   scene.js), so nothing slides in from a placeholder position on load. */
+.journey.animate .traveled {
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.journey.animate #caravan {
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bob {
+  animation: bob 0.9s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@keyframes bob {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+
+  50% {
+    transform: translateY(-2.5px) rotate(1deg);
+  }
+}
+
+.lantern {
+  animation: flicker 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes flicker {
+
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+
+  45% {
+    opacity: 0.55;
+  }
+
+  70% {
+    opacity: 1;
+  }
+}
+
+/* ---------- Elf runners ---------- */
+.journey.animate .elf-pos {
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.elf-hop {
+  animation: elfHop 0.25s ease-in-out infinite alternate;
+}
+
+@keyframes elfHop {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+/* limbs are drawn hanging straight down from a joint at their local 0,0 */
+.limb {
+  transform-origin: 0 0;
+  animation: stride 0.5s ease-in-out infinite;
+}
+
+@keyframes stride {
+
+  0%,
+  100% {
+    transform: rotate(-40deg);
+  }
+
+  50% {
+    transform: rotate(34deg);
+  }
+}
+
+/* ---------- Progress caption ---------- */
+.progress-panel {
+  background: linear-gradient(180deg, var(--cream), #fff);
+  color: var(--ink);
+  border-radius: 18px;
+  border: 1px solid rgba(233, 185, 73, 0.5);
+  box-shadow: var(--card-shadow);
+  padding: 20px 22px;
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.progress-panel .headline {
+  font-family: "Mountains of Christmas", cursive;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.progress-panel .headline b {
+  color: var(--red);
+}
+
+.progress-panel .remaining {
+  margin: 4px 0 14px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.candy-track {
+  height: 18px;
+  border-radius: 999px;
+  background: #ede3d2;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
+  position: relative;
+}
+
+.candy-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background-image: repeating-linear-gradient(45deg,
+      var(--red) 0, var(--red) 12px,
+      #fff 12px, #fff 24px);
+  background-size: 34px 34px;
+  animation: candy 1s linear infinite;
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 10px rgba(198, 45, 50, 0.4);
+}
+
+@keyframes candy {
+  to {
+    background-position: 34px 0;
+  }
+}
+
+.progress-pct {
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--green);
+}

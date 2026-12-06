@@ -1,0 +1,487 @@
+/* Shared layout and components for both pages.
+   Everything a theme is likely to change is a variable below; the values here are
+   the default (Giddy Up blue) theme. A theme's own theme.css overrides them. */
+
+:root {
+  --page-bg: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+  --text: #1f2937;                 /* text sitting directly on the page background */
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-heading: Arial, Helvetica, sans-serif;
+  --title: #1f2937;                /* page and section headings */
+  --kicker: #1d53cc;               /* small line above the title, and the month */
+
+  --card-bg: #ffffff;
+  --card-text: #1f2937;
+  --card-muted: #6b7280;
+  --card-heading: #1f2937;         /* a person's name */
+  --card-border: transparent;
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+  --accent: #1d53cc;               /* main button (bottom of its gradient) and links */
+  --accent-2: #3b74e8;             /* main button (top of its gradient) */
+  --accent-shadow: rgba(29, 83, 204, 0.28);
+  --secondary: #1d53cc;            /* "back" button on the update page */
+  --secondary-2: #3b74e8;
+  --secondary-shadow: rgba(29, 83, 204, 0.28);
+
+  --cell-bg: #ffffff;              /* the three summary boxes */
+  --cell-border: transparent;
+  --cell-label: #6b7280;
+  --cell-value: #1f2937;
+  --cell-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+  --track: #e5e7eb;                /* progress ring background */
+  --ring-1: #2563eb;               /* progress ring gradient */
+  --ring-2: #60a5fa;
+  --miles: #1f2937;                /* the big miles number */
+
+  --input-border: #e5e7eb;
+  --focus: #1d53cc;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--page-bg);
+  background-attachment: fixed;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* hidden until the month's theme has loaded */
+body.loading {
+  visibility: hidden;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+/* ---------- Falling particles (snow, leaves, ...) ---------- */
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.flake {
+  position: absolute;
+  top: -5%;
+  opacity: 0.85;
+  will-change: transform;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+
+  100% {
+    transform: translate3d(var(--drift, 0px), 110vh, 0) rotate(360deg);
+  }
+}
+
+/* ---------- Small line icons ---------- */
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.14em;
+  flex: none;
+}
+
+/* ---------- Header ---------- */
+.hero {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.hero-sign {
+  display: block;
+  width: min(100%, 820px);
+  height: auto;
+  margin: 0 auto 10px;
+}
+
+.hero .kicker {
+  font-family: var(--font-heading);
+  color: var(--kicker);
+  letter-spacing: 2px;
+  font-size: 1.1rem;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.05;
+  margin: 4px 0 6px;
+  color: var(--title);
+}
+
+.hero .date {
+  margin: 8px 0 0;
+  color: var(--kicker);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+}
+
+/* ---------- Buttons ---------- */
+.toplink {
+  text-align: center;
+  margin: 2px 0 26px;
+}
+
+.footer-note {
+  text-align: center;
+  margin-top: 34px;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 700;
+  font-family: var(--font-body);
+  color: #fff;
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 11px 22px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px var(--accent-shadow);
+  transition: transform 0.12s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn.secondary {
+  background: linear-gradient(180deg, var(--secondary-2), var(--secondary));
+  box-shadow: 0 8px 20px var(--secondary-shadow);
+}
+
+.btn .icon {
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 8px;
+}
+
+/* ---------- Summary ---------- */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 720px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cell {
+  background: var(--cell-bg);
+  border: 1px solid var(--cell-border);
+  border-radius: var(--radius);
+  box-shadow: var(--cell-shadow);
+  padding: 18px 16px;
+  text-align: center;
+}
+
+.cell .ico {
+  width: 54px;
+  height: 54px;
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.cell .label {
+  display: block;
+  color: var(--cell-label);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cell strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  color: var(--cell-value);
+  margin-top: 2px;
+  line-height: 1.1;
+}
+
+.section-title {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--title);
+  margin: 8px 0 18px;
+}
+
+.section-title:empty {
+  display: none;
+}
+
+/* ---------- Cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.grid.wide {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--card-border);
+  padding: 20px 18px 22px;
+  text-align: center;
+  color: var(--card-text);
+  transition: transform 0.15s ease;
+}
+
+.grid:not(.wide) .card:hover {
+  transform: translateY(-4px);
+}
+
+.card .name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--card-heading);
+  margin-bottom: 14px;
+}
+
+/* default card: progress ring toward a personal goal */
+.progress-wrap {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 16px;
+}
+
+.progress-ring {
+  width: 150px;
+  height: 150px;
+  transform: rotate(-90deg);
+}
+
+.progress-ring circle {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.progress-ring .bg {
+  stroke: var(--track);
+}
+
+.progress-ring .value {
+  stroke: url(#ringGradient);
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-text .miles {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--miles);
+}
+
+.progress-text .label {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: var(--card-muted);
+}
+
+.card .status {
+  font-size: 0.95rem;
+  color: var(--card-muted);
+}
+
+.card .status strong {
+  color: var(--card-text);
+}
+
+.inspired {
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+.inspired a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.inspired a:hover {
+  text-decoration: underline;
+}
+
+.error,
+.page-error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+
+/* ---------- Update page ---------- */
+.notice {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  padding: 16px 18px;
+  color: var(--card-text);
+  text-align: center;
+}
+
+.page-error {
+  max-width: 760px;
+  display: none;
+}
+
+.grid.wide .card {
+  text-align: left;
+  padding: 22px;
+}
+
+.grid.wide .card h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--card-heading);
+}
+
+.current-total {
+  margin-bottom: 16px;
+  color: var(--card-muted);
+  font-size: 0.95rem;
+}
+
+.current-total strong {
+  color: var(--card-text);
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  font-size: 16px;
+  font-family: var(--font-body);
+  background: #fff;
+  color: #1f2937;
+}
+
+input:focus {
+  outline: 2px solid color-mix(in srgb, var(--focus) 25%, transparent);
+  border-color: var(--focus);
+}
+
+button {
+  width: 100%;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font-body);
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 8px 18px var(--accent-shadow);
+}
+
+button:hover {
+  filter: brightness(1.05);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.message {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  display: none;
+}
+
+.message.success {
+  display: block;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.message.error {
+  display: block;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.message.info {
+  display: block;
+  background: #eef5ff;
+  color: #1d4ed8;
+}

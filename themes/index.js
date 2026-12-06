@@ -1,0 +1,20 @@
+// The list of themes, and which month uses which.
+//
+// To add a month: create themes/<name>/theme.js (copy an existing one), add it to
+// THEMES, then point its month number at it in BY_MONTH. Preview it any time with
+// ?theme=<name> on the end of the address.
+
+export const THEMES = {
+  default: () => import("./default/theme.js"),
+  christmas: () => import("./christmas/theme.js")
+};
+
+// Month number -> theme name. Months not listed use "default".
+const BY_MONTH = {
+  12: "christmas"
+};
+
+// monthKey looks like "2026-12"
+export function themeNameForMonth(monthKey) {
+  return BY_MONTH[Number(monthKey.slice(5))] || "default";
+}

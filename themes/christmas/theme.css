@@ -1,0 +1,185 @@
+/* Christmas theme: night sky, cream cards, red / green / gold accents.
+   The map's own styles are in scene.css. */
+
+:root {
+  /* palette (also used by scene.css) */
+  --red: #c62d32;
+  --red-2: #e0474d;
+  --green: #1f6f43;
+  --green-2: #2fa05f;
+  --gold: #e9b949;
+  --gold-2: #f6d884;
+  --cream: #fff8ec;
+  --ink: #223038;
+  --muted: #7d8a92;
+
+  /* shared components (see css/base.css for what each one controls) */
+  --page-bg:
+    radial-gradient(1200px 600px at 80% -5%, rgba(233, 185, 73, 0.12), transparent 60%),
+    linear-gradient(180deg, #050f1c 0%, #0a1d33 38%, #0c2a24 100%);
+  --text: var(--cream);
+  --font-body: "Spectral", Georgia, "Times New Roman", serif;
+  --font-heading: "Mountains of Christmas", cursive;
+  --title: #fff;
+  --kicker: var(--gold-2);
+
+  --card-bg: linear-gradient(180deg, var(--cream), #fff);
+  --card-text: var(--ink);
+  --card-muted: var(--muted);
+  --card-heading: var(--green);
+  --card-border: rgba(233, 185, 73, 0.45);
+  --card-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+
+  --accent: var(--red);
+  --accent-2: var(--red-2);
+  --accent-shadow: rgba(198, 45, 50, 0.4);
+  --secondary: var(--green);
+  --secondary-2: var(--green-2);
+  --secondary-shadow: rgba(31, 111, 67, 0.4);
+
+  --cell-bg: rgba(255, 255, 255, 0.06);
+  --cell-border: rgba(233, 185, 73, 0.3);
+  --cell-label: #c7d3db;
+  --cell-value: var(--gold-2);
+  --cell-shadow: none;
+
+  --miles: var(--red);
+  --input-border: #e6dcc8;
+  --focus: var(--green);
+}
+
+.flake {
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- Header ---------- */
+.hero h1 {
+  font-size: clamp(2.4rem, 7vw, 4.3rem);
+  line-height: 1.02;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3), 0 0 26px rgba(233, 185, 73, 0.35);
+}
+
+.hero h1 .amp {
+  color: var(--gold-2);
+}
+
+.hero .date {
+  font-size: 1.25rem;
+}
+
+.icon.fill {
+  fill: currentColor;
+}
+
+.icon.gold {
+  color: var(--gold);
+}
+
+.section-title .icon {
+  color: var(--green-2);
+  width: 0.85em;
+  height: 0.85em;
+  margin: 0 6px;
+}
+
+/* ---------- Summary icons ---------- */
+.cell {
+  backdrop-filter: blur(2px);
+}
+
+.ico .g {
+  fill: var(--gold-2);
+}
+
+.ico .c {
+  fill: var(--cream);
+}
+
+.ico .gs,
+.ico .cs {
+  fill: none;
+  stroke: var(--gold-2);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ico .cs {
+  stroke: var(--cream);
+  stroke-width: 2;
+}
+
+/* ---------- Traveler cards ---------- */
+.card .name {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.badge {
+  position: relative;
+  width: 134px;
+  height: 134px;
+  margin: 0 auto 12px;
+}
+
+.badge svg {
+  width: 134px;
+  height: 134px;
+}
+
+.badge-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-text .miles {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1;
+}
+
+.badge-text .unit {
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.mini-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #eadfce;
+  overflow: hidden;
+  margin: 2px 6px 8px;
+}
+
+.mini-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-image: repeating-linear-gradient(45deg,
+      var(--red) 0, var(--red) 8px, #fff 8px, #fff 16px);
+  background-size: 22px 22px;
+}
+
+.card .status strong {
+  color: var(--green);
+}
+
+.inspired a {
+  color: var(--red);
+}
+
+/* ---------- Update page ---------- */
+.grid.wide .card h2 {
+  font-size: 1.6rem;
+}
+
+.current-total strong {
+  color: var(--red);
+}
