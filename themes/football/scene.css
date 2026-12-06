@@ -1,0 +1,515 @@
+/* Styles and animations for September's football field (scene.js) */
+
+.gridiron {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: var(--card-shadow);
+  background: #16202b;
+  margin-bottom: 26px;
+}
+
+.g-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px 12px;
+  background: #16202b;
+}
+
+.g-head h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.g-head span {
+  color: #b7c3cf;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* ---------- Stadium ---------- */
+.g-stadium {
+  position: relative;
+  height: clamp(150px, 19vw, 200px);
+  overflow: hidden;
+}
+
+.g-stands {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* part of the crowd is on its feet */
+.g-fan {
+  animation: g-jump 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes g-jump {
+  to {
+    transform: translateY(-3px);
+  }
+}
+
+.g-lamps {
+  animation: g-glow 3s ease-in-out infinite alternate;
+}
+
+.g-halo {
+  animation: g-glow 3s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes g-glow {
+  from {
+    opacity: 0.75;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.g-blimp {
+  position: absolute;
+  top: 5%;
+  width: 84px;
+  animation: g-float 75s linear infinite, g-hover 4s ease-in-out infinite alternate;
+  animation-delay: -30s, 0s;
+}
+
+@keyframes g-float {
+  from {
+    left: -100px;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+@keyframes g-hover {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(5px);
+  }
+}
+
+/* camera flashes going off around the stands */
+.g-flash {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px 3px rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  animation: g-flash 4s linear infinite;
+}
+
+@keyframes g-flash {
+
+  0%,
+  92%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  94% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* the scoreboard shows everyone's miles added together */
+.g-board {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 14px 6px;
+  border-radius: 8px;
+  border: 2px solid #5b6672;
+  background: #10161d;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.g-board small {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #9fb0c0;
+}
+
+.g-board b {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.3rem;
+  color: #ffc93c;
+  text-shadow: 0 0 8px rgba(255, 201, 60, 0.7);
+  animation: g-glow 1.6s ease-in-out infinite alternate;
+}
+
+.g-post {
+  position: absolute;
+  bottom: -2px;
+  height: 46%;
+  overflow: visible;
+}
+
+.g-post.home {
+  left: 0.6%;
+}
+
+.g-post.away {
+  right: 0.6%;
+}
+
+.g-ribbon {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: g-ribbon 0.8s ease-in-out infinite;
+}
+
+@keyframes g-ribbon {
+
+  0%,
+  100% {
+    transform: skewY(-8deg) scaleX(1);
+  }
+
+  50% {
+    transform: skewY(10deg) scaleX(0.8);
+  }
+}
+
+/* ---------- The field ---------- */
+.g-field {
+  --ez: 58px;       /* width of each end zone */
+  --runner: 44px;
+  --row: 72px;
+
+  position: relative;
+  padding: 24px 0 22px;
+  background: #2f8f4a;
+  border-top: 4px solid #fff;
+}
+
+/* turf between the goal lines: mown stripes and a line every ten yards */
+.g-turf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ez);
+  right: var(--ez);
+  border-left: 4px solid #fff;
+  border-right: 4px solid #fff;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 3px), rgba(255, 255, 255, 0.75) calc(10% - 3px) 10%),
+    repeating-linear-gradient(90deg, #339a50 0 10%, #2b8545 10% 20%);
+}
+
+.g-yards {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1.2em;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* each number sits just left of its line */
+.g-yards span {
+  position: absolute;
+  transform: translateX(calc(-100% - 6px));
+}
+
+.g-yards.top {
+  bottom: auto;
+  top: 2px;
+}
+
+.g-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--ez);
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(135deg, #256f3b 0 10px, #2a7a42 10px 20px);
+}
+
+.g-zone.home {
+  left: 0;
+}
+
+.g-zone.away {
+  right: 0;
+  background: repeating-linear-gradient(135deg, #b5561f 0 10px, #c4642a 10px 20px);
+}
+
+.g-zone span {
+  writing-mode: vertical-rl;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0.92;
+}
+
+.g-rows {
+  position: relative;
+}
+
+.g-row {
+  position: relative;
+  height: var(--row);
+}
+
+.g-player {
+  position: absolute;
+  bottom: 4px;
+  /* 0% stands on the near goal line, 100% on the far one */
+  left: calc(var(--ez) - var(--runner) / 2 + (100% - var(--ez) * 2) * var(--pct, 0) / 100);
+  width: var(--runner);
+  transition: left 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.g-runner {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.g-num {
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: 6.6px;
+}
+
+.g-label {
+  position: absolute;
+  left: calc(100% + 2px);
+  bottom: 18px;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 40, 10, 0.85);
+}
+
+.g-label b {
+  font-weight: 800;
+}
+
+.g-label i {
+  font-style: normal;
+  font-weight: 800;
+  color: #ffd85e;
+}
+
+.g-row.flip .g-label {
+  left: auto;
+  right: calc(100% + 2px);
+}
+
+/* ---------- The run ---------- */
+.g-thigh,
+.g-shin,
+.g-arm {
+  transform-origin: 0 0;
+  animation-duration: var(--pace, 0.5s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-delay: var(--offset, 0s);
+}
+
+.g-thigh {
+  animation-name: g-thigh;
+}
+
+.g-shin {
+  animation-name: g-shin;
+}
+
+/* the far leg is half a stride behind; the free arm swings with it */
+.g-thigh.far,
+.g-shin.far {
+  animation-delay: calc(var(--offset, 0s) - var(--pace, 0.5s) / 2);
+}
+
+.g-arm {
+  animation-name: g-arm;
+}
+
+@keyframes g-thigh {
+
+  0%,
+  100% {
+    transform: rotate(-50deg);
+  }
+
+  50% {
+    transform: rotate(36deg);
+  }
+}
+
+@keyframes g-shin {
+
+  0%,
+  100% {
+    transform: rotate(14deg);
+  }
+
+  45% {
+    transform: rotate(26deg);
+  }
+
+  74% {
+    transform: rotate(104deg);
+  }
+}
+
+@keyframes g-arm {
+
+  0%,
+  100% {
+    transform: rotate(40deg);
+  }
+
+  50% {
+    transform: rotate(-46deg);
+  }
+}
+
+.g-bob {
+  animation: g-bob calc(var(--pace, 0.5s) / 2) ease-in-out infinite alternate;
+  animation-delay: var(--offset, 0s);
+}
+
+@keyframes g-bob {
+  to {
+    transform: translateY(-1.8px);
+  }
+}
+
+/* Waiting for the snap on their own goal line. */
+.g-row.idle .g-thigh,
+.g-row.idle .g-shin,
+.g-row.idle .g-arm,
+.g-row.idle .g-bob {
+  animation: none;
+}
+
+/* Touchdown: into the end zone and jumping. */
+.g-row.done .g-player {
+  left: calc(100% - var(--ez) / 2 - var(--runner) / 2);
+}
+
+.g-row.done .g-thigh,
+.g-row.done .g-shin {
+  animation: none;
+}
+
+.g-row.done .g-arm {
+  animation: none;
+  transform: rotate(165deg);
+}
+
+.g-row.done .g-bob {
+  animation: g-spike 0.4s ease-out infinite alternate;
+}
+
+@keyframes g-spike {
+  to {
+    transform: translateY(-7px);
+  }
+}
+
+.g-row.done .g-label i::after {
+  content: " ★";
+}
+
+@media (max-width: 720px) {
+  .g-head {
+    padding: 12px 14px 10px;
+  }
+
+  .g-head h2 {
+    font-size: 1.05rem;
+  }
+
+  .g-head span {
+    font-size: 0.85rem;
+  }
+
+  .g-field {
+    --ez: 30px;
+    --runner: 36px;
+    --row: 62px;
+    padding: 20px 0 18px;
+  }
+
+  .g-turf {
+    border-width: 3px;
+  }
+
+  .g-yards {
+    font-size: 0.78rem;
+  }
+
+  .g-zone span {
+    font-size: 0.86rem;
+    letter-spacing: 4px;
+  }
+
+  .g-label {
+    font-size: 0.84rem;
+    bottom: 14px;
+  }
+
+  .g-board {
+    padding: 3px 10px 4px;
+    gap: 6px;
+  }
+
+  .g-board b {
+    font-size: 1.05rem;
+  }
+
+  .g-board small {
+    font-size: 0.6rem;
+  }
+
+  .g-blimp {
+    width: 60px;
+    top: 26%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gridiron * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
