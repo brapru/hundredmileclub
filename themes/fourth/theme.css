@@ -1,0 +1,127 @@
+/* Fourth of July theme: a navy night sky, white cards, red buttons and
+   red-white-and-blue trim. The fireworks have their own styles in scene.css. */
+
+:root {
+  --red: #d8303f;
+  --blue: #24408e;
+  --ink: #16224a;
+
+  --page-bg:
+    radial-gradient(900px 480px at 85% -8%, rgba(216, 48, 63, 0.2), transparent 60%),
+    radial-gradient(900px 480px at 10% -8%, rgba(47, 111, 224, 0.26), transparent 60%),
+    linear-gradient(180deg, #060d24 0%, #0d1c46 50%, #16296a 100%);
+  --text: #eef2ff;
+  --font-body: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
+  --font-heading: "Alfa Slab One", Georgia, serif;
+  --title: #ffffff;
+  --kicker: #ff8f9a;
+
+  --card-bg: linear-gradient(180deg, #ffffff, #f1f4fc);
+  --card-text: var(--ink);
+  --card-muted: #66709a;
+  --card-heading: var(--blue);
+  --card-border: rgba(255, 255, 255, 0.6);
+  --card-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+
+  --accent: #c9242f;
+  --accent-2: #ee4b58;
+  --accent-shadow: rgba(216, 48, 63, 0.45);
+  --secondary: #24408e;
+  --secondary-2: #3f66c9;
+  --secondary-shadow: rgba(20, 35, 90, 0.5);
+
+  --cell-bg: rgba(255, 255, 255, 0.08);
+  --cell-border: rgba(255, 255, 255, 0.3);
+  --cell-label: #c3cff0;
+  --cell-value: #ffffff;
+  --cell-shadow: none;
+
+  --track: #e1e6f5;
+  --ring-1: #d8303f;
+  --ring-2: #3f66c9;
+  --miles: var(--blue);
+  --input-border: #d3daf0;
+  --focus: #24408e;
+}
+
+/* drifting stars */
+.flake svg {
+  width: 0.85em;
+  height: 0.85em;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 6.4vw, 3.7rem);
+  font-weight: 400;
+  line-height: 1.08;
+  text-shadow: 0 3px 0 rgba(216, 48, 63, 0.85);
+}
+
+.hero .kicker {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+}
+
+.hero .date {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.section-title,
+.card .name,
+.cell strong,
+.grid.wide .card h2 {
+  font-weight: 400;
+}
+
+.cell {
+  backdrop-filter: blur(2px);
+}
+
+.cell strong {
+  font-size: 1.45rem;
+}
+
+/* summary icons: .r = red, .w = white, .b = blue, .y = gold */
+.ico .r {
+  fill: #ee4b58;
+}
+
+.ico .w {
+  fill: #ffffff;
+}
+
+.ico .b {
+  fill: #5d8df0;
+}
+
+.ico .y {
+  fill: #ffd75e;
+}
+
+.ico .rs,
+.ico .ws,
+.ico .bs {
+  fill: none;
+  stroke: #ee4b58;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ico .ws {
+  stroke: #ffffff;
+}
+
+.ico .bs {
+  stroke: #5d8df0;
+}
+
+.card .name {
+  font-size: 1.3rem;
+}
+
+.card .status strong {
+  color: var(--red);
+}
