@@ -1,0 +1,625 @@
+/* Styles and animations for June's Corolla beach drive (scene.js) */
+
+.corolla {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid rgba(27, 138, 156, 0.55);
+  box-shadow: var(--card-shadow);
+  background: #ffffff;
+  margin-bottom: 26px;
+}
+
+.c-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px 12px;
+}
+
+.c-head h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--sea);
+  white-space: nowrap;
+}
+
+.c-head span {
+  color: var(--card-muted);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* ---------- The view: sky, ocean, beach, dunes ---------- */
+.c-view {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #6fc1ee 0%, #bfe6f8 38%, #d9f1f8 40%);
+}
+
+.c-sun {
+  position: absolute;
+  left: 9%;
+  top: 14px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #ffe27a;
+  box-shadow: 0 0 0 10px rgba(255, 226, 122, 0.35), 0 0 0 22px rgba(255, 226, 122, 0.18);
+  animation: c-sun 5s ease-in-out infinite;
+}
+
+@keyframes c-sun {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 10px rgba(255, 226, 122, 0.35), 0 0 0 22px rgba(255, 226, 122, 0.18);
+  }
+
+  50% {
+    box-shadow: 0 0 0 14px rgba(255, 226, 122, 0.3), 0 0 0 30px rgba(255, 226, 122, 0.12);
+  }
+}
+
+.c-cloud {
+  position: absolute;
+  top: 10px;
+  width: 110px;
+  fill: #fff;
+  opacity: 0.9;
+  animation: c-drift 95s linear infinite;
+  animation-delay: -30s;
+}
+
+.c-cloud.two {
+  top: 34px;
+  width: 76px;
+  opacity: 0.75;
+  animation-duration: 130s;
+  animation-delay: -95s;
+}
+
+@keyframes c-drift {
+  from {
+    left: -130px;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+.c-pelicans {
+  position: absolute;
+  top: 26px;
+  width: 92px;
+  animation: c-glide 34s linear infinite;
+  animation-delay: -8s;
+}
+
+@keyframes c-glide {
+  0% {
+    left: 100%;
+    transform: translateY(0);
+  }
+
+  30% {
+    transform: translateY(14px);
+  }
+
+  60% {
+    left: -110px;
+    transform: translateY(-4px);
+  }
+
+  /* then a pause before the next pass */
+  100% {
+    left: -110px;
+    transform: translateY(-4px);
+  }
+}
+
+.c-wing {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: c-flap 0.9s ease-in-out infinite alternate;
+}
+
+.c-wing.late {
+  animation-delay: -0.45s;
+}
+
+@keyframes c-flap {
+  from {
+    transform: scaleY(1);
+  }
+
+  to {
+    transform: scaleY(0.35);
+  }
+}
+
+/* ocean, with two bands of swell rolling at different speeds */
+.c-ocean {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 39%;
+  height: 24%;
+  background: linear-gradient(180deg, #1f8fb0 0%, #3bb4c4 60%, #7fd6d4 100%);
+  overflow: hidden;
+}
+
+.c-swell {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22%;
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='10'%3E%3Cpath d='M0 6 Q 20 0 40 6 T 80 6' fill='none' stroke='white' stroke-opacity='0.55' stroke-width='2'/%3E%3C/svg%3E") repeat-x;
+  animation: c-roll 9s linear infinite;
+}
+
+.c-swell.near {
+  top: 58%;
+  opacity: 0.8;
+  animation-duration: 6s;
+  animation-direction: reverse;
+}
+
+@keyframes c-roll {
+  from {
+    background-position-x: 0;
+  }
+
+  to {
+    background-position-x: 80px;
+  }
+}
+
+.c-beach {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 62%;
+  height: 20%;
+  background: linear-gradient(180deg, #e6cf9c 0%, #f1ddb0 100%);
+}
+
+/* the line of foam washing up and back */
+.c-foam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -5px;
+  height: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='12'%3E%3Cpath d='M0 0 H60 V5 Q 45 12 30 5 T 0 5 Z' fill='white'/%3E%3C/svg%3E") repeat-x;
+  animation: c-wash 4.5s ease-in-out infinite;
+}
+
+@keyframes c-wash {
+
+  0%,
+  100% {
+    transform: translateY(-2px);
+    background-position-x: 0;
+    opacity: 0.95;
+  }
+
+  50% {
+    transform: translateY(6px);
+    background-position-x: 18px;
+    opacity: 0.7;
+  }
+}
+
+.c-umbrella {
+  position: absolute;
+  left: 58%;
+  top: 56%;
+  width: 46px;
+}
+
+/* the wild horses, wandering along the beach */
+.c-herd {
+  position: absolute;
+  top: 55%;
+  width: 150px;
+  height: 46px;
+  animation: c-wander 85s linear infinite;
+  animation-delay: -22s;
+}
+
+@keyframes c-wander {
+  from {
+    left: -170px;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+.c-mustang {
+  position: absolute;
+  bottom: 0;
+  overflow: visible;
+}
+
+.c-step {
+  transform-origin: 0 0;
+  animation: c-step 1.15s ease-in-out infinite;
+}
+
+.c-step.b {
+  animation-name: c-step-b;
+}
+
+@keyframes c-step {
+
+  0%,
+  100% {
+    transform: rotate(-17deg);
+  }
+
+  50% {
+    transform: rotate(17deg);
+  }
+}
+
+@keyframes c-step-b {
+
+  0%,
+  100% {
+    transform: rotate(17deg);
+  }
+
+  50% {
+    transform: rotate(-17deg);
+  }
+}
+
+.c-swish {
+  transform-origin: 0 0;
+  animation: c-swish 2.4s ease-in-out infinite;
+}
+
+@keyframes c-swish {
+
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+.c-dunes {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 27%;
+  display: block;
+}
+
+.c-oats {
+  position: absolute;
+  bottom: 12%;
+  width: 24px;
+  transform-origin: center bottom;
+  animation: c-sway 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes c-sway {
+  from {
+    transform: rotate(-7deg);
+  }
+
+  to {
+    transform: rotate(8deg);
+  }
+}
+
+/* landmarks stand on the dunes: start and finish */
+.c-house,
+.c-lighthouse {
+  position: absolute;
+  bottom: 3%;
+}
+
+.c-house {
+  left: 2%;
+  height: 40%;
+}
+
+.c-lighthouse {
+  right: 3%;
+  height: 94%;
+  overflow: visible;
+}
+
+.c-lamp {
+  animation: c-lamp 3s ease-in-out infinite;
+}
+
+@keyframes c-lamp {
+
+  0%,
+  100% {
+    fill: #ffe89a;
+  }
+
+  50% {
+    fill: #fffbe6;
+  }
+}
+
+/* the beam sweeps round: squeezing it sideways reads as the lamp turning */
+.c-beam {
+  transform-origin: 40px 35px;
+  animation: c-beam 6s ease-in-out infinite;
+}
+
+@keyframes c-beam {
+
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+
+  25%,
+  75% {
+    transform: scaleX(0.05);
+    opacity: 0.2;
+  }
+
+  50% {
+    transform: scaleX(-1);
+    opacity: 0.9;
+  }
+}
+
+/* ---------- The sand and its Jeeps ---------- */
+.c-path {
+  --jeep: 104px;
+  --row: 76px;
+
+  position: relative;
+  padding: 14px 0 8px;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(160, 120, 60, 0.14) 0 1.5px, transparent 2.5px) 0 0 / 34px 28px,
+    linear-gradient(180deg, #f3e3b8 0%, #ecd6a2 100%);
+}
+
+.c-crab {
+  position: absolute;
+  bottom: 3px;
+  width: 22px;
+  animation: c-crab 16s ease-in-out infinite alternate;
+}
+
+@keyframes c-crab {
+  from {
+    left: 22%;
+  }
+
+  to {
+    left: 64%;
+  }
+}
+
+.c-scuttle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: c-scuttle 0.3s linear infinite alternate;
+}
+
+@keyframes c-scuttle {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0.86);
+  }
+}
+
+.c-row {
+  position: relative;
+  height: var(--row);
+}
+
+/* tyre track left in the sand */
+.c-row::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  bottom: 7px;
+  width: calc((100% - var(--jeep) - 14px) * var(--pct, 0) / 100 + 10px);
+  border-bottom: 2px dotted rgba(140, 105, 55, 0.5);
+  transition: width 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.c-rider {
+  position: absolute;
+  bottom: 0;
+  left: calc(4px + (100% - var(--jeep) - 14px) * var(--pct, 0) / 100);
+  width: var(--jeep);
+  transition: left 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.c-jeep {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.c-label {
+  position: absolute;
+  left: calc(100% + 4px);
+  bottom: 12px;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.c-label b {
+  font-weight: 800;
+}
+
+.c-label i {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--coral);
+}
+
+.c-row.flip .c-label {
+  left: auto;
+  right: calc(100% + 4px);
+}
+
+/* ---------- Driving ---------- */
+.c-spokes {
+  animation: c-turn var(--spin, 1s) linear infinite;
+  animation-delay: var(--offset, 0s);
+}
+
+@keyframes c-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* the body bounces over the sand */
+.c-bob {
+  animation: c-bob calc(var(--spin, 1s) * 0.55) ease-in-out infinite alternate;
+  animation-delay: var(--offset, 0s);
+}
+
+@keyframes c-bob {
+  from {
+    transform: translateY(0) rotate(-0.6deg);
+  }
+
+  to {
+    transform: translateY(1.3px) rotate(0.6deg);
+  }
+}
+
+/* sand thrown up by the back wheel */
+.c-spray circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: c-spray calc(var(--spin, 1s) * 0.8) ease-out infinite;
+  animation-delay: var(--offset, 0s);
+}
+
+.c-spray circle:nth-child(2) {
+  animation-delay: calc(var(--offset, 0s) - var(--spin, 1s) * 0.27);
+}
+
+.c-spray circle:nth-child(3) {
+  animation-delay: calc(var(--offset, 0s) - var(--spin, 1s) * 0.54);
+}
+
+@keyframes c-spray {
+  0% {
+    opacity: 0.85;
+    transform: translate(0, 0) scale(0.4);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-15px, -8px) scale(1.6);
+  }
+}
+
+.c-pennant {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: c-flutter 0.8s ease-in-out infinite;
+}
+
+@keyframes c-flutter {
+
+  0%,
+  100% {
+    transform: skewY(-6deg) scaleX(1);
+  }
+
+  50% {
+    transform: skewY(8deg) scaleX(0.85);
+  }
+}
+
+/* Not started yet, or arrived: parked (the flag keeps fluttering). */
+.c-row.idle .c-spokes,
+.c-row.idle .c-bob,
+.c-row.done .c-spokes,
+.c-row.done .c-bob {
+  animation: none;
+}
+
+.c-row.idle .c-spray,
+.c-row.done .c-spray {
+  display: none;
+}
+
+.c-row.done .c-label i::after {
+  content: " ★";
+  color: #f2a900;
+}
+
+@media (max-width: 720px) {
+  .c-head {
+    padding: 12px 14px 10px;
+  }
+
+  .c-head h2 {
+    font-size: 1.12rem;
+  }
+
+  .c-head span {
+    font-size: 0.85rem;
+  }
+
+  .c-view {
+    height: 210px;
+  }
+
+  .c-path {
+    --jeep: 80px;
+    --row: 60px;
+    padding-top: 12px;
+  }
+
+  .c-label {
+    font-size: 0.84rem;
+    bottom: 9px;
+  }
+
+  .c-house {
+    left: 0;
+  }
+
+  .c-lighthouse {
+    right: 2%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .corolla * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

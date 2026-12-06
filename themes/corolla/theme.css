@@ -1,0 +1,114 @@
+/* Corolla theme (June): a bright beach page. Sea-to-sand background, white
+   cards, deep-teal headings and coral buttons.
+   The beach drive has its own styles in scene.css. */
+
+:root {
+  --sea: #12697a;
+  --coral: #e9573f;
+  --ink: #17414e;
+
+  --page-bg: linear-gradient(180deg, #cdeefa 0%, #e8f7f6 45%, #fdf3da 100%);
+  --text: var(--ink);
+  --font-body: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
+  --font-heading: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
+  --title: var(--sea);
+  --kicker: var(--coral);
+
+  --card-bg: #ffffff;
+  --card-text: var(--ink);
+  --card-muted: #5f7f88;
+  --card-heading: var(--sea);
+  --card-border: rgba(27, 138, 156, 0.4);
+  --card-shadow: 0 12px 28px rgba(18, 105, 122, 0.16);
+
+  --accent: #e9573f;
+  --accent-2: #ff8367;
+  --accent-shadow: rgba(233, 87, 63, 0.35);
+  --secondary: #12697a;
+  --secondary-2: #1b9aad;
+  --secondary-shadow: rgba(18, 105, 122, 0.35);
+
+  --cell-bg: #ffffff;
+  --cell-border: rgba(27, 138, 156, 0.35);
+  --cell-label: #5f7f88;
+  --cell-value: var(--sea);
+  --cell-shadow: 0 8px 22px rgba(18, 105, 122, 0.12);
+
+  --track: #e3f2f2;
+  --ring-1: #e9573f;
+  --ring-2: #f6c356;
+  --miles: var(--sea);
+  --input-border: #cfe5e6;
+  --focus: #12697a;
+}
+
+/* a breezy script for the page title only */
+.hero h1 {
+  font-family: "Pacifico", "Brush Script MT", cursive;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 8vw, 4.2rem);
+  line-height: 1.15;
+  margin-bottom: 2px;
+}
+
+.hero .kicker {
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+}
+
+.hero .date {
+  font-weight: 700;
+}
+
+.section-title,
+.card .name,
+.grid.wide .card h2 {
+  font-weight: 800;
+}
+
+.cell strong {
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+/* summary icons: .s = sea, .c = coral, .y = sun yellow, .b = brick */
+.ico .s {
+  fill: #1b8a9c;
+}
+
+.ico .c {
+  fill: #e9573f;
+}
+
+.ico .y {
+  fill: #f6c356;
+}
+
+.ico .b {
+  fill: #a8482f;
+}
+
+.ico .ss {
+  fill: none;
+  stroke: #1b8a9c;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ico .cs {
+  fill: none;
+  stroke: #e9573f;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card .name {
+  font-size: 1.35rem;
+}
+
+.card .status strong {
+  color: var(--coral);
+}
