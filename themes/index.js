@@ -6,11 +6,13 @@
 
 export const THEMES = {
   default: () => import("./default/theme.js"),
-  christmas: () => import("./christmas/theme.js")
+  christmas: () => import("./christmas/theme.js"),
+  winter: () => import("./winter/theme.js")
 };
 
 // Month number -> theme name. Months not listed use "default".
 const BY_MONTH = {
+  1: "winter",
   12: "christmas"
 };
 

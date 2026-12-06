@@ -84,7 +84,7 @@ try {
       .join("");
 
     $("errorBox").innerHTML = "";
-    if (scene) scene.update(total);
+    if (scene) scene.update(total, people);
   }, (error) => {
     $("errorBox").innerHTML = `<div class="error">${escapeHtml(error.message)}</div>`;
   });

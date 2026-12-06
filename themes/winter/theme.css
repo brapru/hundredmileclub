@@ -1,0 +1,106 @@
+/* Winter theme (January): deep-blue night, snow-white cards, ice-blue accents.
+   The ski race has its own styles in scene.css. */
+
+:root {
+  --ice: #9fd3ff;
+  --ice-deep: #1f5f99;
+  --ink: #1c2f45;
+
+  --page-bg:
+    radial-gradient(1100px 520px at 15% -10%, rgba(87, 200, 242, 0.14), transparent 60%),
+    linear-gradient(180deg, #081429 0%, #10294a 45%, #1a4263 100%);
+  --text: #eef6ff;
+  --font-body: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
+  --font-heading: "Fraunces", Georgia, serif;
+  --title: #ffffff;
+  --kicker: var(--ice);
+
+  --card-bg: linear-gradient(180deg, #ffffff, #edf4fb);
+  --card-text: var(--ink);
+  --card-muted: #63788f;
+  --card-heading: var(--ice-deep);
+  --card-border: rgba(159, 211, 255, 0.55);
+  --card-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+
+  --accent: #1f6fb8;
+  --accent-2: #3f97e0;
+  --accent-shadow: rgba(31, 111, 184, 0.45);
+  --secondary: #2b5578;
+  --secondary-2: #47779e;
+  --secondary-shadow: rgba(20, 50, 80, 0.45);
+
+  --cell-bg: rgba(255, 255, 255, 0.07);
+  --cell-border: rgba(159, 211, 255, 0.3);
+  --cell-label: #bcd3e8;
+  --cell-value: #ffffff;
+  --cell-shadow: none;
+
+  --track: #dbe7f3;
+  --ring-1: #1f6fb8;
+  --ring-2: #6fd0e8;
+  --miles: var(--ice-deep);
+  --input-border: #cfdeed;
+  --focus: #1f6fb8;
+}
+
+.flake {
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6.5vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0 28px rgba(111, 208, 232, 0.35);
+}
+
+.hero .kicker {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+}
+
+.hero .date {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.cell {
+  backdrop-filter: blur(2px);
+}
+
+.cell strong {
+  font-size: 1.6rem;
+}
+
+/* summary icons: .i = ice blue, .w = white */
+.ico .i {
+  fill: var(--ice);
+}
+
+.ico .w {
+  fill: #fff;
+}
+
+.ico .is,
+.ico .ws {
+  fill: none;
+  stroke: var(--ice);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ico .ws {
+  stroke: #fff;
+}
+
+.card .name {
+  font-size: 1.35rem;
+}
+
+.card .status strong {
+  color: var(--ice-deep);
+}
